@@ -1,23 +1,45 @@
-# SoT Racing Hub
+# SoT Racing Hub / Race Control 2.0
 
-Permanent home of Sons of Tornachy racing championships.
+Permanent home of Sons of Tornachy racing championships. The root is the current Winter Sprint Series. The complete 16-round Fall championship and legacy root data remain unchanged.
 
-- `index.html`: current Winter Sprint Series hub, familiar Fall Series tab navigation.
-- `seasons/fall-2026/`: complete read-only 16-round Fall championship, including standings, results, donations and prizes.
-- `seasons/winter-2026/data.json`: current-season configuration and public race data.
-- Root `data.json`: legacy Fall snapshot kept intact for compatibility; not used by the new hub.
+## Winter 2026–27
 
-## Race Control
+The rules and initial registrations were migrated from the organizer's December 22 workbook:
+- 16 rounds, Mon/Tue/Wed at 06:00 TCT beginning December 21, with the workbook's lap counts.
+- Own stock Class E vehicle, same registered model throughout. No RS handicap or divisions.
+- $2.5M entry fee, all fees enter the prize pool; 31 paid entrants (including BB).
+- Last registered finisher +30s for a miss, +15s for a crash; sixth miss disqualifies. Cancelled rounds do not count.
+- Top third receive prizes. Exact number of places/rounding and per-place prizes must be confirmed.
+- $292.5M cash; recorded item value at donation $451,801,460; total recorded prize pool $744,301,460 (fully reconciled with the updated workbook). These are not current market values.
 
-The winter data file starts empty. Only publish verified public game data; do not store API keys, passwords, private race links or contact details in this repository.
+## Race Control dashboard
 
-- `entries`: array of objects containing unique Torn player `id` (string) and `name`.
-- `races`: completed or cancelled round records. Each has numeric `round`, `status` ("complete" or "cancelled"), and for completed rounds, `results` with unique driver `id`, `name`, `pos`, `time` and `lap` (seconds), and optional boolean `dnf` / `missed`. Only completed rounds count toward attendance.
-- `prizes`: objects with numeric `place`, optional `cash`, and `items` (array of strings).
-- `donations`: objects with donor `name`, optional `cash`, and `items` (array of strings).
+Open `race-control/index.html` via a local HTTP server (from repo root: `python -m http.server 8000`, then `http://localhost:8000/race-control/`) or via the eventual GitHub Pages URL. This is an offline-first working-copy editor, not an authenticated server. It does not grant anyone repository write access. Do not upload raw payment messages, private race links, passwords or API credentials. A public Torn key can be entered in the API settings for direct Torn lookups and is never persisted.
 
-The hub computes attendance, cumulative scored time, eligible rankings and provisional prize recipients from these inputs. The sixth miss marks a driver DQ; unregistered drivers are excluded from championship scoring. A missing time or unresolved penalty leaves the driver's score pending. Keep the roster fixed once the championship begins; the scoring model applies all completed rounds to each registered driver.
+- Registration names and registered vehicle models are public championship data, not raw payment logs. 21 IDs were matched to the historical Fall roster; 10 require exact player lookup. The dashboard can resolve names or verify individual IDs through the API. Results cannot be imported until all IDs are resolved.
+- Import a completed Torn race by explicit ID and schedule round; preview finisher/DNS/DNF scoring, guests, and vehicle discrepancy flags before accepting. The tool cannot prove car upgrades or model where the API omits details; organizers must verify vehicle compliance. Do not assume an unreturned car is stock.
+- Donation lots have quantities, historical values, and separate current market values. Refresh from the Torn items catalog or import JSON. Exact normalized names only; unresolved/zero/missing prices stay pending rather than inventing totals.
+- Set eligible prize places and allocations; validate against cash pool before export. Item allocation is organizer-reviewed; the editor does not enforce item inventory conservation.
+- Download validated `data.json` then commit it to `seasons/winter-2026/data.json`. Review changes, deploy from the configured GitHub Pages source, and preserve the Fall archive.
 
-The calendar and +60s missed-event penalty are provisional, crash penalty is unset, and entry fee/prize allocations are not finalized. Confirm the designated issued Class E vehicle model and rules before launch. No automatic exporter or scheduled ingestion is configured by this change; migrate the existing Race Control exporter to the winter data format before using it in live races. Preserve the Fall archive and its data unchanged.
+## CLI / automation
 
-Deploy from the repository's GitHub Pages source after review. For a later championship, archive the current season and update the hub's current-season configuration and link.
+Node 20+ (no dependencies). Provide `TORN_API_KEY` only via environment variable or secure GitHub Actions repository secret.
+
+```sh
+node --test tests/race-control.test.mjs
+node race-control/cli.mjs --resolve-ids --refresh-values
+node race-control/cli.mjs --resolve-ids --refresh-values --apply
+node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID
+node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID --apply
+```
+
+Without `--apply`, the CLI previews only. Explicit round and ID prevent unrelated races from being automatically treated as championship rounds. Vehicle-review flags prevent applying unless reviewed (`--approve-car-review`). The ID/market calls need an authorized key; live response validation is still required. Automatic discovery of race IDs is deliberately not enabled yet, as actual event names/IDs and match criteria have not been verified. When the CLI applies, only the current season file changes; commit it through the normal Git workflow.
+
+A dispatched automation can fetch the explicit race ID or resolve IDs/refresh item values, validate and commit changes to the selected branch; see the workflow. It requires a repository Actions secret named TORN_API_KEY and write permission. Do not place a key in any source file. GitHub Pages deployment is separate from saving changes and must be verified before making the hub live.
+
+## Data contract
+
+`entries` stores id, name, car, paid, fee and idVerified. Non-numeric temporary IDs are allowed only for unresolved registrations before results; no fake Torn IDs. `races` stores the actual completed round ID and raw results (seconds); missed results are derived from the roster. `donations` stores cash and structured item lots. `prizes` stores place, cash and item descriptions. `prizeCount` and `prizesConfirmed` remain unset/false until organizer confirmation. Keep entries fixed after scoring begins. Do not replace previously published race results silently.
+
+The current branch is a review build. No live race result or current price has been invented. The public site will show pending results and valuations until verified.

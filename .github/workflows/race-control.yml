@@ -1,0 +1,71 @@
+name: Race Control
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Operation
+        type: choice
+        options: [refresh, import]
+        default: refresh
+      round:
+        description: Scheduled round number (import only)
+        required: false
+        type: string
+      race_id:
+        description: Completed Torn race ID (import only)
+        required: false
+        type: string
+      approve_car_review:
+        description: Vehicle discrepancies reviewed by organizer
+        type: boolean
+        default: false
+      apply:
+        description: Commit validated changes to the selected branch (unchecked is preview)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: race-control-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/race-control.test.mjs
+      - name: Validate and update
+        env:
+          TORN_API_KEY: ${{ secrets.TORN_API_KEY }}
+          OP: ${{ inputs.operation }}
+          ROUND: ${{ inputs.round }}
+          RACE_ID: ${{ inputs.race_id }}
+          APPLY: ${{ inputs.apply }}
+          APPROVED: ${{ inputs.approve_car_review }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$TORN_API_KEY" || { echo "Configure TORN_API_KEY as a repository secret."; exit 1; }
+          args=()
+          if [[ "$OP" == refresh ]]; then
+            args+=(--resolve-ids --refresh-values)
+          elif [[ "$OP" == import && "$ROUND" =~ ^[0-9]+$ && "$RACE_ID" =~ ^[0-9]+$ ]]; then
+            args+=(--round "$ROUND" --race-id "$RACE_ID")
+            [[ "$APPROVED" != true ]] || args+=(--approve-car-review)
+          else
+            echo "Specify a numeric round and race ID."; exit 1
+          fi
+          [[ "$APPLY" != true ]] || args+=(--apply)
+          node race-control/cli.mjs "${args[@]}"
+      - name: Commit only current season file
+        if: inputs.apply
+        run: |
+          git diff --quiet -- seasons/winter-2026/data.json && exit 0
+          git config user.name "SoT Race Control"
+          git config user.email "race-control@users.noreply.github.com"
+          git add seasons/winter-2026/data.json
+          git commit -m "Race Control: verified winter season update"
+          git push
