@@ -32,6 +32,9 @@ for(const width of [1440,390]){
  await page.goto(base+'/?utm_source=chatgpt.com#prizes');await page.locator('#metrics').getByText('Registered drivers').waitFor();
  assert.equal(await page.locator('#prizes').isVisible(),true);
  assert.equal(await page.locator('#hubLoadStatus').isVisible(),false);
+ await page.locator('button[data-tab="overview"]').click();
+ assert.ok(await page.evaluate(()=>{const a=document.querySelector('#nextRace').getBoundingClientRect(),b=document.querySelector('#story').getBoundingClientRect(),latest=document.querySelector('#overview>.hero+h2').getBoundingClientRect();return (innerWidth<=950||Math.abs(a.bottom-b.bottom)<=2)&&latest.top-Math.max(a.bottom,b.bottom)<=30}),'overview panels or classification spacing');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overview overflow');
  assert.ok((await page.locator('#metrics').innerText()).includes(String(D.entries.length)));
  await page.locator('button[data-tab="drivers"]').click();
  assert.equal(await page.locator('#driverTable tbody tr').count(),D.entries.length);
@@ -83,6 +86,7 @@ for(const width of [1440,390]){
  await page.locator('button[data-tab="donations"]').click();
  assert.ok((await page.locator('#donationTotals').innerText()).includes('$'+donated.toLocaleString('en-US')));
  assert.equal(await page.locator('#donorTable .donor-card').count(),D.donations.length);
+ assert.ok(await page.evaluate(()=>{const rows=new Map();for(const card of document.querySelectorAll('#donorTable .donor-card')){const r=card.getBoundingClientRect(),y=Math.round(r.top);if(rows.has(y)&&Math.abs(rows.get(y)-r.bottom)>2)return false;rows.set(y,r.bottom)}return true}),'donor cards do not align within their rows');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'donations page overflow');
  const donor=D.donations[0];const donorTotal=donor.cash+donor.items.reduce((s,i)=>s+(i.recordedValue??0),0);
  const donorCard=page.locator('#donorTable .donor-card').filter({has:page.getByText(donor.name,{exact:true})});

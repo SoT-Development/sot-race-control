@@ -125,6 +125,24 @@ footer{border-top:1px solid #253746;background:#09121e;margin-top:20px}
 .prize-contents{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #304858;padding-top:10px}.prize-contents b{display:block;font-size:.92rem;margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .prize-items p{font-size:.82rem;line-height:1.55;color:#d1e4ed;margin:4px 0 0;overflow-wrap:anywhere}
 @media(max-width:760px){.record-grid{grid-template-columns:minmax(0,1fr)}.track-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.track-record{padding:12px}.track-record-top h4{font-size:.85rem}.track-lap{font-size:1.35rem}.projection-callout{align-items:start;padding:13px;flex-wrap:wrap}.prize-grid{grid-template-columns:minmax(0,1fr)}.prize-card{padding:15px}#recordScope{width:100%;margin-bottom:4px}}
+/* Keep dashboard cards on a shared baseline; avoid a tall, wrapped podium. */
+#overview .hero{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:stretch;gap:12px}
+#overview .hero>div{display:flex;flex-direction:column;min-width:0}
+#overview .hero h2{margin:20px 0 10px}
+#overview .hero .panel{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0}
+#nextRace .eyebrow{margin:12px 0 7px}#nextRace .callout{font-size:clamp(1.55rem,3vw,2.3rem)}
+#nextRace p{margin-top:10px;margin-bottom:9px}#nextRace a{margin-top:auto;padding-top:8px}
+#story .callout{font-size:clamp(1.35rem,2.55vw,2rem);line-height:1.15;overflow-wrap:anywhere}
+#story>p{margin:8px 0 12px}
+#story .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px;margin-top:auto}
+#story .podium .card{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+#story .podium .card b{font-size:clamp(.92rem,1.3vw,1.1rem);line-height:1.2;overflow-wrap:anywhere}
+#overview>.hero+h2{margin-top:22px;margin-bottom:10px}
+.donor-grid{align-items:stretch}.donor-card{display:flex;flex-direction:column}.donor-card-head{min-height:42px}
+.donor-breakdown{margin-top:12px}.donor-footer{margin-top:auto;padding-top:14px}
+.donor-items{margin-top:0}.donor-cash-only{border-top:1px solid #2b4151;padding:15px 0 5px;color:var(--muted);font-size:.82rem;font-weight:650}
+@media(max-width:950px){#overview .hero{grid-template-columns:minmax(0,1fr)}#overview .hero>div+div h2{margin-top:8px}}
+@media(max-width:540px){#story .podium{grid-template-columns:minmax(0,1fr)}#story .podium .card{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px}#story .podium .card b{font-size:.95rem}#story .podium .card span:last-child{white-space:nowrap}}
 </style></head><body>
 <div class="hubbar"><a class="wordmark" href="#overview"><span class="brandmark">S<span>o</span>T</span><span>RACE CONTROL<small>SONS OF TORNACHY</small></span></a><a href="#seasons">Championship archive ↗</a></div>
 <header><div class="hero-text"><div class="eyebrow"><span class="live-dot"></span> 2026–27 CHAMPIONSHIP · WINTER SPRINT</div><h1>WINTER<br><span>SPRINT SERIES</span></h1><p>Cold tracks. Shorter races. One stock car. No excuses.</p><a class="hero-cta" href="#drivers">Championship standings <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="track-glow"></div><div class="track-bend"></div><div class="checkered"></div><div class="hero-number">16<span>ROUNDS</span></div></div></header>
@@ -258,7 +276,7 @@ function render(){derive();directory=buildDirectory(D,standings,rounds,fall);ren
  $("donationTotals").innerHTML=cardTotals([[donatedLabel,donorCash+historical],["Cash donated",donorCash],["Item value at donation",historical]]);
  $("donorTable").innerHTML=D.donations.length?[...D.donations].sort((a,b)=>(b.cash+donationVal(b))-(a.cash+donationVal(a))).map(d=>{
   const items=d.items??[], partial=items.some(i=>!finite(i.recordedValue)), itemTotal=donationVal(d);
-  return '<article class="donor-card"><div class="donor-card-head"><div class="donor-name">'+esc(d.name)+'</div><div class="donor-amount"><span>Total contribution'+(partial?" (known)":"")+'</span><strong>'+cash(d.cash+itemTotal)+'</strong></div></div><div class="donor-breakdown"><div><span>Cash</span><b>'+cash(d.cash)+'</b></div><div><span>Items at donation</span><b>'+cash(itemTotal)+(partial?" + unpriced":"")+'</b></div></div>'+(items.length?'<details class="donor-items"><summary>View '+items.length+' donated item '+(items.length===1?"lot":"lots")+'</summary><ul>'+items.map(i=>'<li><span>'+esc(typeof i==="string"?i:i.qty+"× "+i.name)+'</span><b>'+esc(finite(i.recordedValue)?cash(i.recordedValue):"Unpriced")+'</b></li>').join("")+'</ul></details>':"")+'</article>';
+  return '<article class="donor-card"><div class="donor-card-head"><div class="donor-name">'+esc(d.name)+'</div><div class="donor-amount"><span>Total contribution'+(partial?" (known)":"")+'</span><strong>'+cash(d.cash+itemTotal)+'</strong></div></div><div class="donor-breakdown"><div><span>Cash</span><b>'+cash(d.cash)+'</b></div><div><span>Items at donation</span><b>'+cash(itemTotal)+(partial?" + unpriced":"")+'</b></div></div>'+'<div class="donor-footer">'+(items.length?'<details class="donor-items"><summary>View '+items.length+' donated item '+(items.length===1?"lot":"lots")+'</summary><ul>'+items.map(i=>'<li><span>'+esc(typeof i==="string"?i:i.qty+"× "+i.name)+'</span><b>'+esc(finite(i.recordedValue)?cash(i.recordedValue):"Unpriced")+'</b></li>').join("")+'</ul></details>':'<div class="donor-cash-only">Cash-only donation</div>')+'</div></article>';
  }).join(""):empty("No donations published yet.");
  $("scheduleNote").textContent=(D.scheduleConfirmed?"Confirmed calendar.":"Provisional calendar — dates and lap counts are not final.")+" All starts at 06:00 TCT.";
  $("scheduleGrid").innerHTML=D.schedule.map(s=>'<article class="scheduleCard '+(s===next?"next":"")+'"><div class="scheduleMeta"><span>ROUND '+String(s.round).padStart(2,"0")+'</span><span>'+s.laps+' LAPS</span></div><h3>'+esc(s.track)+'</h3>'+tag(completed.has(s.round)?"COMPLETE":cancelled.has(s.round)?"CANCELLED":Date.parse(s.start)<=Date.now()?"AWAITING RESULTS":s===next?"NEXT ROUND":"UPCOMING",completed.has(s.round)?"good":"")+'<p class="tiny">'+esc(date(s.start))+'</p>'+(completed.has(s.round)?'<button data-round="'+s.round+'">VIEW RACE RESULTS</button>':"")+'</article>').join("");
