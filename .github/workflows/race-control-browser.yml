@@ -1,11 +1,12 @@
 name: Race Control browser smoke tests
 on:
   push:
-    branches: [racing-hub-winter-2026]
+    branches: [main, racing-hub-winter-2026, driver-profiles-refresh]
     paths:
       - 'index.html'
       - 'race-control/**'
       - 'tests/browser-smoke.mjs'
+      - 'tests/driver-profiles.test.mjs'
       - '.github/workflows/race-control-browser.yml'
   workflow_dispatch:
 permissions:
@@ -19,8 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/race-control.test.mjs
+      - run: node --test tests/race-control.test.mjs tests/driver-profiles.test.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.62.1
       - name: Install Chromium
         run: npx playwright install chromium
       - run: node tests/browser-smoke.mjs
+

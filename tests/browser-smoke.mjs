@@ -27,6 +27,28 @@ for(const width of [1440,390]){
  await page.locator('button[data-tab="drivers"]').click();
  assert.equal(await page.locator('#driverTable tbody tr').count(),D.entries.length);
  assert.ok((await page.locator('#driverTable thead').textContent()).includes('Registered car'));
+
+ const fall=JSON.parse(await readFile('seasons/fall-2026/data.json','utf8'));
+ const ids=new Set([...D.entries,...fall.drivers].map(x=>String(x.id)));
+ await page.locator('button[data-tab="directory"]').click();
+ await page.locator('#directoryGrid .driver-card').first().waitFor();
+ assert.equal(await page.locator('#directoryGrid .driver-card').count(),ids.size);
+ await page.locator('#directorySearch').fill('1556020');
+ assert.equal(await page.locator('#directoryGrid .driver-card').count(),1);
+ await page.locator('#directoryGrid .driver-card').click();
+ await page.locator('#profileView h2').getByText('fullonninja17',{exact:true}).waitFor();
+ assert.match(await page.locator('#profileView').innerText(),/CHAMPION/);
+ assert.equal(await page.locator('#profileLog tbody tr').count(),16+D.races.filter(r=>r.status==='complete').length);
+ await page.locator('#profileSeason').selectOption('fall');
+ assert.equal(await page.locator('#profileLog tbody tr').count(),16);
+ assert.equal(await page.locator('#profileLaps tbody tr').count(),16);
+ await page.reload();
+ await page.locator('#profileView h2').getByText('fullonninja17',{exact:true}).waitFor();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'driver profile overflow');
+ await page.locator('.back-link').click();
+ await page.locator('#directoryView').waitFor();
+ await page.locator('#directorySeason').selectOption('fall');
+ assert.equal(await page.locator('#directoryGrid .driver-card').count(),fall.drivers.length);
  await page.locator('button[data-tab="prizes"]').click();
  assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+current).toLocaleString('en-US')));
  await page.locator('button[data-tab="schedule"]').click();
@@ -56,3 +78,4 @@ for(const width of [1440,390]){
  await page.close();
 }
 await browser.close();server.close();
+
