@@ -128,7 +128,7 @@ footer{border-top:1px solid #253746;background:#09121e;margin-top:20px}
 </style></head><body>
 <div class="hubbar"><a class="wordmark" href="#overview"><span class="brandmark">S<span>o</span>T</span><span>RACE CONTROL<small>SONS OF TORNACHY</small></span></a><a href="#seasons">Championship archive ↗</a></div>
 <header><div class="hero-text"><div class="eyebrow"><span class="live-dot"></span> 2026–27 CHAMPIONSHIP · WINTER SPRINT</div><h1>WINTER<br><span>SPRINT SERIES</span></h1><p>Cold tracks. Shorter races. One stock car. No excuses.</p><a class="hero-cta" href="#drivers">Championship standings <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="track-glow"></div><div class="track-bend"></div><div class="checkered"></div><div class="hero-number">16<span>ROUNDS</span></div></div></header>
-<main><div id="metrics" class="metrics"></div><nav aria-label="Championship navigation">
+<main><div id="hubLoadStatus" class="notice" role="status"><span id="hubLoadMessage">Loading published race data…</span> <button id="hubRetry" type="button" hidden>Reload page</button></div><noscript><p class="notice">Enable JavaScript to view race results and standings.</p></noscript><div id="metrics" class="metrics"></div><nav aria-label="Championship navigation">
 <button class="active" data-tab="overview">LATEST RACE</button><button data-tab="drivers">STANDINGS</button><button data-tab="directory">DRIVER DIRECTORY</button><button data-tab="records">SERIES RECORDS</button><button data-tab="prizes">PRIZES</button><button data-tab="donations">DONATIONS</button><button data-tab="schedule">RACE SCHEDULE</button><button data-tab="archive">RACE HISTORY</button><button data-tab="rules">RULES</button><button data-tab="seasons">SEASON ARCHIVE</button></nav>
 <section id="overview"><div class="hero"><div><h2 id="overviewTitle">Next race</h2><div class="panel" id="nextRace"></div></div><div><h2>Race story</h2><div class="panel" id="story"></div></div></div><h2>Latest classification</h2><div class="panel" id="latest"></div></section>
 <section id="drivers" hidden><h2>Series standings</h2><p class="sub">Cumulative scored race time. Registered cars are listed for verification. Six missed races means championship disqualification and no prizes.</p><input id="search" aria-label="Search drivers" placeholder="Search driver…"><div class="panel" id="driverTable"></div></section>
@@ -141,10 +141,23 @@ footer{border-top:1px solid #253746;background:#09121e;margin-top:20px}
 <section id="rules" hidden><h2>Championship rules</h2><div class="panel"><p><b>Vehicle:</b> Bring your own unmodified Class E car. Use the same registered car for every race; no upgrades or substitutions.</p><p><b>Format:</b> Sprint races, approximately 30 minutes, every Tuesday, Wednesday and Thursday at 06:00 TCT.</p><p><b>Attendance:</b> A sixth missed completed race disqualifies a driver from the championship and all prizes. Cancelled rounds do not count.</p><p><b>Prizes:</b> Only the top third of entrants are eligible for prizes. The entry fee is $2,500,000, all of which goes into the prize pool. The top 10 eligible finishers receive the confirmed prizes; no participation trophies. Published prize values use item prices recorded when donated.</p><p><b>Scoring:</b> Cumulative race time. Missed race: last eligible finisher + 30 seconds. Crash: last eligible finisher + 15 seconds. No racing skill handicap or divisions.</p></div></section>
 <section id="seasons" hidden><h2>Championship archive</h2><p class="sub">A permanent home for every SoT racing season.</p><div class="scheduleGrid"><a class="card archiveLink" href="#overview"><span class="tag good">CURRENT SEASON</span><h3>Winter Sprint Series 2026–27</h3><p>06:00 TCT · Sprint championship</p></a><a class="card archiveLink" href="./seasons/fall-2026/"><span class="tag">COMPLETE · 16 ROUNDS</span><h3>Fall Series 2026</h3><p>Champion: <b>fullonninja17</b></p><p>2nd JesusSmiff · 3rd retrac33</p><span>Open full results, standings and donations →</span></a></div></section>
 <p id="error" class="error" role="alert"></p></main><footer>SoT Racing Hub · Race Control · All times TCT (UTC)</footer>
+<script>
+document.getElementById("hubRetry").addEventListener("click",()=>location.reload());
+function showHubFailure(){
+ const box=document.getElementById("hubLoadStatus");box.hidden=false;
+ document.getElementById("hubLoadMessage").textContent="Race Control could not load. Please reload the page.";
+ document.getElementById("hubRetry").hidden=false;
+}
+setTimeout(()=>{if(!document.getElementById("hubLoadStatus").hidden&&document.getElementById("hubRetry").hidden){document.getElementById("hubLoadMessage").textContent="Still loading race data. If the page remains empty, reload it.";document.getElementById("hubRetry").hidden=false}},12000);
+</script>
 <script type="module">
-import {buildDirectory,summarize,bestLaps,recordBook} from "./race-control/driver-profiles.mjs";
-import {carFor} from "./race-control/car-catalog.mjs";
-"use strict";
+try {
+const [{buildDirectory,summarize,bestLaps,recordBook},{carFor}]=await Promise.all([
+ import("./race-control/driver-profiles.mjs?v=SOURCE"),
+ import("./race-control/car-catalog.mjs?v=SOURCE")
+]);
+if(typeof recordBook!=="function"||typeof carFor!=="function")throw Error("Race Control module version mismatch");
+
 const $=id=>document.getElementById(id), esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), finite=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0, time=n=>finite(n)?Math.floor(Math.round(n*100)/6000)+":"+((Math.round(n*100)%6000)/100).toFixed(2).padStart(5,"0"):"—", cash=n=>finite(n)?"$"+n.toLocaleString("en-US"):"TBA", date=s=>new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(s))+" TCT";
 const empty=t=>'<div class="empty">'+esc(t)+'</div>', tag=(t,c="")=>'<span class="tag '+c+'">'+esc(t)+'</span>', link=x=>'<a class="profileLink" href="#driver/'+encodeURIComponent(x.id)+'">'+esc(x.name)+'</a>', table=(h,rows)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table>', row=(cells,c="")=>'<tr class="'+c+'">'+cells.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
 let D, fall=null, fallAvailable=true, directory=[], standings=[], rounds=[], sortKey="rank", ascending=true, selectedProfile=null, profileFilter="all";
@@ -255,6 +268,8 @@ document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()
 window.addEventListener("hashchange",()=>{route();if(location.hash.startsWith("#driver/"))$("directory").scrollIntoView({block:"start"});});route();
 document.addEventListener("click",e=>{const s=e.target.closest("[data-sort]"),r=e.target.closest("[data-round]");if(s){ascending=sortKey===s.dataset.sort?!ascending:true;sortKey=s.dataset.sort;renderDrivers()}if(r){location.hash="archive";showTab("archive");$("raceSelect").value=r.dataset.round;renderHistory()}});
 $("recordScope").addEventListener("change",()=>D&&renderRecords());$("directorySearch").addEventListener("input",()=>D&&renderDirectory());$("directorySeason").addEventListener("change",()=>D&&renderDirectory());$("search").addEventListener("input",()=>D&&renderDrivers());$("raceSelect").addEventListener("change",renderHistory);
-Promise.all([fetch("./seasons/winter-2026/data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Season data unavailable");return r.json()}),fetch("./seasons/fall-2026/data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Fall archive unavailable");return r.json()}).catch(()=>{fallAvailable=false;return null})]).then(([x,y])=>{D=x;fall=y;render();route()}).catch(e=>$("error").textContent=e.message);
+const [season,archive]=await Promise.all([fetch("./seasons/winter-2026/data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Season data unavailable");return r.json()}),fetch("./seasons/fall-2026/data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Fall archive unavailable");return r.json()}).catch(()=>{fallAvailable=false;return null})]);
+D=season;fall=archive;render();route();$("hubLoadStatus").hidden=true;
+}catch(e){console.error("Race Control initialization failed",e);showHubFailure()}
 </script></body></html>
 

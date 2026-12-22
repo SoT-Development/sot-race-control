@@ -23,7 +23,15 @@ const recorded=D.donations.flatMap(d=>d.items).reduce((s,x)=>s+(x.recordedValue?
 const donated=D.donations.reduce((s,d)=>s+d.cash,0)+recorded;
 for(const width of [1440,390]){
  const page=await browser.newPage({viewport:{width,height:900},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'/');await page.locator('#metrics').getByText('Registered drivers').waitFor();
+ // Reproduce a browser with an old, unversioned driver module from an earlier release.
+ await page.route(/\/race-control\/driver-profiles\.mjs(?:\?.*)?$/,route=>{
+  const url=new URL(route.request().url());
+  if(!url.searchParams.get('v'))return route.fulfill({contentType:'text/javascript',body:'export function buildDirectory(){}; export function summarize(){}; export function bestLaps(){};'});
+  return route.continue();
+ });
+ await page.goto(base+'/?utm_source=chatgpt.com#prizes');await page.locator('#metrics').getByText('Registered drivers').waitFor();
+ assert.equal(await page.locator('#prizes').isVisible(),true);
+ assert.equal(await page.locator('#hubLoadStatus').isVisible(),false);
  assert.ok((await page.locator('#metrics').innerText()).includes(String(D.entries.length)));
  await page.locator('button[data-tab="drivers"]').click();
  assert.equal(await page.locator('#driverTable tbody tr').count(),D.entries.length);
@@ -107,5 +115,12 @@ for(const width of [1440,390]){
  assert.deepEqual(errors,[]);console.log(width+'px: public hub, roster, recorded prize pool, donation totals, prize edit, preview and JSON export passed');
  await page.close();
 }
+// A failed module download must leave a visible retry message, not a blank shell.
+const failedPage=await browser.newPage();
+await failedPage.route(/\/race-control\/driver-profiles\.mjs(?:\?.*)?$/,route=>route.abort());
+await failedPage.goto(base+'/#prizes');
+await failedPage.getByText('Race Control could not load. Please reload the page.',{exact:true}).waitFor();
+assert.ok(await failedPage.getByRole('button',{name:'Reload page'}).isVisible());
+await failedPage.close();
 await browser.close();server.close();
 
