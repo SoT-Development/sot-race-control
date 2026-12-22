@@ -1,0 +1,26 @@
+name: Race Control browser smoke tests
+on:
+  push:
+    branches: [racing-hub-winter-2026]
+    paths:
+      - 'index.html'
+      - 'race-control/**'
+      - 'tests/browser-smoke.mjs'
+      - '.github/workflows/race-control-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/race-control.test.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - run: node tests/browser-smoke.mjs

@@ -1,0 +1,35 @@
+name: Race Control linked race polling
+on:
+  push:
+    branches: [racing-hub-winter-2026]
+    paths: ['.github/workflows/race-control-poll.yml']
+  schedule:
+    - cron: '*/10 6-8 * * 2,3,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: race-control-poll-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/race-control.test.mjs
+      - name: Import linked completed races only
+        env:
+          TORN_API_KEY: ${{ secrets.TORN_API_KEY }}
+        run: node race-control/poll-races.mjs
+      - name: Commit verified season results
+        run: |
+          git diff --check
+          git diff --quiet -- seasons/winter-2026/data.json && exit 0
+          git config user.name "SoT Race Control"
+          git config user.email "race-control@users.noreply.github.com"
+          git add seasons/winter-2026/data.json
+          git commit -m "Race Control: import completed linked winter round"
+          git push

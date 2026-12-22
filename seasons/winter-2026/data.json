@@ -1,0 +1,561 @@
+{
+  "season": "2026–27 Winter Sprint Series",
+  "status": "active",
+  "scheduleConfirmed": true,
+  "car": "Bring your own unmodified Class E vehicle; keep the same car all series.",
+  "entryFee": 2500000,
+  "prizesConfirmed": false,
+  "missLimit": 6,
+  "missPenalty": 30,
+  "dnfPenalty": 15,
+  "schedule": [
+    {
+      "round": 1,
+      "track": "Uptown",
+      "laps": 13,
+      "start": "2026-12-22T06:00:00Z",
+      "raceId": "22084954",
+      "raceTitle": "SoT-Winter Series Race 1"
+    },
+    {
+      "round": 2,
+      "track": "Withdrawal",
+      "laps": 10,
+      "start": "2026-12-23T06:00:00Z"
+    },
+    {
+      "round": 3,
+      "track": "Underdog",
+      "laps": 10,
+      "start": "2026-12-24T06:00:00Z"
+    },
+    {
+      "round": 4,
+      "track": "Parkland",
+      "laps": 5,
+      "start": "2026-12-29T06:00:00Z"
+    },
+    {
+      "round": 5,
+      "track": "Docks",
+      "laps": 5,
+      "start": "2026-12-30T06:00:00Z"
+    },
+    {
+      "round": 6,
+      "track": "Commerce",
+      "laps": 18,
+      "start": "2026-12-31T06:00:00Z"
+    },
+    {
+      "round": 7,
+      "track": "Two Islands",
+      "laps": 8,
+      "start": "2027-01-05T06:00:00Z"
+    },
+    {
+      "round": 8,
+      "track": "Industrial",
+      "laps": 13,
+      "start": "2027-01-06T06:00:00Z"
+    },
+    {
+      "round": 9,
+      "track": "Vector",
+      "laps": 15,
+      "start": "2027-01-07T06:00:00Z"
+    },
+    {
+      "round": 10,
+      "track": "Mudpit",
+      "laps": 8,
+      "start": "2027-01-12T06:00:00Z"
+    },
+    {
+      "round": 11,
+      "track": "Hammerhead",
+      "laps": 13,
+      "start": "2027-01-13T06:00:00Z"
+    },
+    {
+      "round": 12,
+      "track": "Sewage",
+      "laps": 10,
+      "start": "2027-01-14T06:00:00Z"
+    },
+    {
+      "round": 13,
+      "track": "Meltdown",
+      "laps": 18,
+      "start": "2027-01-19T06:00:00Z"
+    },
+    {
+      "round": 14,
+      "track": "Stone Park",
+      "laps": 10,
+      "start": "2027-01-20T06:00:00Z"
+    },
+    {
+      "round": 15,
+      "track": "Convict",
+      "laps": 15,
+      "start": "2027-01-21T06:00:00Z"
+    },
+    {
+      "round": 16,
+      "track": "Speedway",
+      "laps": 30,
+      "start": "2027-01-26T06:00:00Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": "3844544",
+      "name": "Donnyy",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4426174",
+      "name": "Mazarinen",
+      "car": "Vita Bravo",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3666805",
+      "name": "Violation",
+      "car": "Stålhög 860",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4244737",
+      "name": "talia",
+      "car": "Zaibatsu Macro",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4312708",
+      "name": "Capmmm",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4404436",
+      "name": "BunlengthFrank",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4018080",
+      "name": "Veergun",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3769530",
+      "name": "mapangale",
+      "car": "Trident",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3504237",
+      "name": "JesusSmiff",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3275819",
+      "name": "DinDjarin",
+      "car": "Papani Colé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4061966",
+      "name": "Kirie_Rose",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "2252573",
+      "name": "Slacker797",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3121191",
+      "name": "retrac33",
+      "car": "Vita Bravo",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3810048",
+      "name": "Ward20",
+      "car": "Cagoutte",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4397735",
+      "name": "Kaldravox",
+      "car": "Vita Bravo",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3634466",
+      "name": "Fluux",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "2808532",
+      "name": "anal_doom",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4350060",
+      "name": "JamGrenade",
+      "car": "Trident",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3616034",
+      "name": "Jannick0211",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4134308",
+      "name": "AstrorumIrae",
+      "car": "Stålhög 860",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3641756",
+      "name": "Dandanielo",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3189274",
+      "name": "Wraxos",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4138733",
+      "name": "Sundew",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "1556020",
+      "name": "fullonninja17",
+      "car": "Vita Bravo",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4459029",
+      "name": "DEATHSTALKER902",
+      "car": "Bedford Racer",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4083835",
+      "name": "Falaki",
+      "car": "Limoen Saxon",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "1436718",
+      "name": "Shroud",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4383377",
+      "name": "schaktacula",
+      "car": "Papani Colé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4315564",
+      "name": "icarus_exe",
+      "car": "Bedford Racer",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "3836878",
+      "name": "bburton",
+      "car": "Vita Bravo",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    },
+    {
+      "id": "4310370",
+      "name": "s7ar73r",
+      "car": "Edomondo Localé",
+      "paid": true,
+      "fee": 2500000,
+      "idVerified": true
+    }
+  ],
+  "races": [],
+  "prizes": [],
+  "donations": [
+    {
+      "name": "Rydogry1",
+      "cash": 100000000,
+      "items": [
+        {
+          "name": "Colina Tanprice",
+          "qty": 2,
+          "recordedValue": 94579982,
+          "marketValue": 94719178,
+          "itemId": 511,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Cannabis",
+          "qty": 1000,
+          "recordedValue": 11004000,
+          "marketValue": 10816000,
+          "itemId": 196,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Strippogram Voucher",
+          "qty": 1,
+          "recordedValue": 18529078,
+          "marketValue": 18151833,
+          "itemId": 1029,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Xanax",
+          "qty": 70,
+          "recordedValue": 58116170,
+          "marketValue": 59102120,
+          "itemId": 206,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Hot Foil Stamper",
+          "qty": 3,
+          "recordedValue": 24202203,
+          "marketValue": 33917022,
+          "itemId": 1315,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1,
+          "recordedValue": 13422724,
+          "marketValue": 13216982,
+          "itemId": 818,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Blood Bag : O+",
+          "qty": 400,
+          "recordedValue": 7501600,
+          "marketValue": 7284000,
+          "itemId": 738,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Business Class Ticket",
+          "qty": 1,
+          "recordedValue": 6206587,
+          "marketValue": 6179857,
+          "itemId": 396,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Cannabis",
+          "qty": 825,
+          "recordedValue": 8954550,
+          "marketValue": 8923200,
+          "itemId": 196,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Bottle of Beer",
+          "qty": 1000,
+          "recordedValue": 973000,
+          "marketValue": 975000,
+          "itemId": 180,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Six-Pack of Energy Drink",
+          "qty": 5,
+          "recordedValue": 66602630,
+          "marketValue": 66084910,
+          "itemId": 818,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Donator Pack",
+          "qty": 1,
+          "recordedValue": 24434485,
+          "marketValue": 24374289,
+          "itemId": 283,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        }
+      ]
+    },
+    {
+      "name": "Kaldravox",
+      "cash": 0,
+      "items": [
+        {
+          "name": "Xanax",
+          "qty": 10,
+          "recordedValue": 8312000,
+          "marketValue": 8443160,
+          "itemId": 206,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Donator Pack",
+          "qty": 3,
+          "recordedValue": 73922817,
+          "marketValue": 73122867,
+          "itemId": 283,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        }
+      ]
+    },
+    {
+      "name": "Retrac33",
+      "cash": 12500000,
+      "items": []
+    },
+    {
+      "name": "icarus_exe",
+      "cash": 100000000,
+      "items": []
+    },
+    {
+      "name": "Wraxos",
+      "cash": 2500000,
+      "items": []
+    },
+    {
+      "name": "fullonninja17",
+      "cash": 0,
+      "items": [
+        {
+          "name": "Erotic DVD",
+          "qty": 5,
+          "recordedValue": 20083850,
+          "marketValue": 20175200,
+          "itemId": 366,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        }
+      ]
+    },
+    {
+      "name": "JesusSmiff",
+      "cash": 0,
+      "items": [
+        {
+          "name": "Lambrini Torobravo",
+          "qty": 1,
+          "recordedValue": 3606115,
+          "marketValue": 3606115,
+          "itemId": 521,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Lolo 458",
+          "qty": 1,
+          "recordedValue": 1115205,
+          "marketValue": 1115205,
+          "itemId": 520,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Weston Marlin 177",
+          "qty": 1,
+          "recordedValue": 2316298,
+          "marketValue": 2316298,
+          "itemId": 517,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        },
+        {
+          "name": "Vita Bravo",
+          "qty": 1,
+          "recordedValue": 7918166,
+          "marketValue": 7918166,
+          "itemId": 496,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
+        }
+      ]
+    }
+  ],
+  "prizeFraction": 0.3333333333333333,
+  "prizeCount": null,
+  "handicap": false,
+  "rosterLocked": true,
+  "valuationDate": "2026-12-22T06:00:24.471Z"
+}

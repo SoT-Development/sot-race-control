@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {chromium} from 'playwright';
+const root=process.cwd();
+const types={'.html':'text/html; charset=utf-8','.json':'application/json','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+const server=createServer(async(req,res)=>{
+ try{
+  const url=new URL(req.url,'http://localhost');
+  let path=resolve(root,'.'+decodeURIComponent(url.pathname));
+  if(!path.startsWith(root+'/')&&path!==root)throw Error('invalid path');
+  if(url.pathname.endsWith('/'))path=resolve(path,'index.html');
+  const bytes=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]??'application/octet-stream'});res.end(bytes);
+ }catch{res.writeHead(404);res.end('not found')}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+let browser;try{browser=await chromium.launch({channel:'chrome',headless:true})}catch{browser=await chromium.launch({headless:true})}
+const D=JSON.parse(await readFile('seasons/winter-2026/data.json','utf8'));
+const cash=D.entries.filter(e=>e.paid).reduce((s,e)=>s+e.fee,0)+D.donations.reduce((s,d)=>s+d.cash,0);
+const current=D.donations.flatMap(d=>d.items).reduce((s,x)=>s+(x.marketValue??0),0);
+for(const width of [1440,390]){
+ const page=await browser.newPage({viewport:{width,height:900},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/');await page.locator('#metrics').getByText('Registered drivers').waitFor();
+ assert.ok((await page.locator('#metrics').innerText()).includes(String(D.entries.length)));
+ await page.locator('button[data-tab="drivers"]').click();
+ assert.equal(await page.locator('#driverTable tbody tr').count(),D.entries.length);
+ assert.ok((await page.locator('#driverTable thead').textContent()).includes('Registered car'));
+ await page.locator('button[data-tab="prizes"]').click();
+ assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+current).toLocaleString('en-US')));
+ await page.locator('button[data-tab="schedule"]').click();
+ assert.equal(await page.locator('.scheduleCard').count(),D.schedule.length);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'public page overflow');
+ await page.goto(base+'/race-control/');await page.getByText('Published data loaded into local working copy.').waitFor();
+ assert.equal(await page.locator('#rosterTable tbody tr').count(),D.entries.length);
+ await page.locator('button[data-tab="donors"]').click();assert.equal(await page.locator('#donorTable').getByText('Lambrini Torobravo',{exact:true}).count(),1);
+ await page.locator('button[data-tab="prizes"]').click();
+ if(D.prizeCount==null){await page.locator('#prizeCount').fill('10');await page.locator('#saveCount').click()}
+ await page.locator('#place').fill('1');await page.locator('#pCash').fill('100000000');await page.locator('#savePrize').click();
+ assert.ok((await page.locator('#prizeTable').innerText()).includes('$100,000,000'));
+ await page.locator('button[data-tab="races"]').click();
+ const unused=D.schedule.find(s=>!D.races.some(r=>r.round===s.round)&&!s.raceId);
+ if(unused&&D.entries.every(e=>e.idVerified)){
+  await page.locator('#round').selectOption(String(unused.round));await page.locator('#raceId').fill('999999999');
+  const payload={race:{id:999999999,status:'finished',laps:unused.laps,track:unused.track,results:[{driver_id:Number(D.entries[0].id),position:1,race_time:1800},{driver_id:Number(D.entries[1].id),has_crashed:true}]}};
+  await page.locator('#raceJson').fill(JSON.stringify(payload));await page.locator('#preview').click();
+  await page.getByText('Preview validated.',{exact:false}).waitFor();
+  assert.ok((await page.locator('#racePreview').innerText()).includes('1830.00'));
+  page.once('dialog',d=>d.accept());await page.locator('#accept').click();await page.getByText('Race accepted;', {exact:false}).waitFor();
+ }
+ const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
+ assert.equal(download.suggestedFilename(),'data.json');
+ const overflow=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none').slice(0,15).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right)])}));assert.ok(overflow.width<=overflow.viewport+1,'admin page overflow '+JSON.stringify(overflow));
+ assert.deepEqual(errors,[]);console.log(width+'px: public hub, roster, current prize pool, donations, prize edit, preview and JSON export passed');
+ await page.close();
+}
+await browser.close();server.close();

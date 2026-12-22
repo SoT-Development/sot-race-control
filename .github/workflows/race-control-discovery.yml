@@ -1,0 +1,31 @@
+name: Race Control race discovery
+on:
+  push:
+    branches: [racing-hub-winter-2026]
+    paths:
+      - '.github/workflows/race-control-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: List recent championship candidates (read only)
+        env:
+          TORN_API_KEY: ${{ secrets.TORN_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {torn} from './race-control/core.mjs';
+          const now=Math.floor(Date.now()/1000);
+          const data=await torn('/racing/races',process.env.TORN_API_KEY,{cat:'custom',limit:100,sort:'desc',from:now-7200});
+          const races=data.races??data;
+          if(!Array.isArray(races))throw Error('Unexpected race listing format');
+          const candidates=races.filter(r=>/\bsot\b|winter|tornachy|sprint/i.test(String(r.title??r.name??'')));
+          for(const r of candidates)console.log(JSON.stringify({id:r.id??r.race_id,title:r.title??r.name,status:r.status??r.state,track:r.track?.name??r.track_name??r.track,laps:r.laps,start:r.started_at??r.start_time??r.timestamp}));
+          console.log('Custom races checked:',races.length,'championship candidates:',candidates.length);
+          JS
