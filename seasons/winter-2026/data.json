@@ -4,7 +4,7 @@
   "scheduleConfirmed": true,
   "car": "Bring your own unmodified Class E vehicle; keep the same car all series.",
   "entryFee": 2500000,
-  "prizesConfirmed": false,
+  "prizesConfirmed": true,
   "missLimit": 6,
   "missPenalty": 30,
   "dnfPenalty": 15,
@@ -359,7 +359,372 @@
     }
   ],
   "races": [],
-  "prizes": [],
+  "prizes": [
+    {
+      "place": 1,
+      "cash": 42500000,
+      "items": [
+        "Colina Tanprice",
+        "Donator Pack",
+        "Hot Foil Stamper",
+        "12× Xanax",
+        "Six-Pack of Energy Drink"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 511,
+          "name": "Colina Tanprice",
+          "qty": 1
+        },
+        {
+          "itemId": 283,
+          "name": "Donator Pack",
+          "qty": 1
+        },
+        {
+          "itemId": 1315,
+          "name": "Hot Foil Stamper",
+          "qty": 1
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 12
+        },
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 148888326,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 2,
+      "cash": 37500000,
+      "items": [
+        "Colina Tanprice",
+        "Donator Pack",
+        "11× Xanax",
+        "Hot Foil Stamper"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 511,
+          "name": "Colina Tanprice",
+          "qty": 1
+        },
+        {
+          "itemId": 283,
+          "name": "Donator Pack",
+          "qty": 1
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 11
+        },
+        {
+          "itemId": 1315,
+          "name": "Hot Foil Stamper",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 129827028,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 3,
+      "cash": 35000000,
+      "items": [
+        "Donator Pack",
+        "Strippogram Voucher",
+        "Six-Pack of Energy Drink",
+        "10× Xanax"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 283,
+          "name": "Donator Pack",
+          "qty": 1
+        },
+        {
+          "itemId": 1029,
+          "name": "Strippogram Voucher",
+          "qty": 1
+        },
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 10
+        }
+      ],
+      "estimatedValue": 99186264,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 4,
+      "cash": 33000000,
+      "items": [
+        "Donator Pack",
+        "Six-Pack of Energy Drink",
+        "Hot Foil Stamper",
+        "9× Xanax"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 283,
+          "name": "Donator Pack",
+          "qty": 1
+        },
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        },
+        {
+          "itemId": 1315,
+          "name": "Hot Foil Stamper",
+          "qty": 1
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 9
+        }
+      ],
+      "estimatedValue": 89495789,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 5,
+      "cash": 31000000,
+      "items": [
+        "Six-Pack of Energy Drink",
+        "2× Erotic DVD",
+        "8× Xanax",
+        "Business Class Ticket",
+        "Vita Bravo"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        },
+        {
+          "itemId": 366,
+          "name": "Erotic DVD",
+          "qty": 2
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 8
+        },
+        {
+          "itemId": 396,
+          "name": "Business Class Ticket",
+          "qty": 1
+        },
+        {
+          "itemId": 496,
+          "name": "Vita Bravo",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 73139613,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 6,
+      "cash": 29500000,
+      "items": [
+        "Six-Pack of Energy Drink",
+        "2× Erotic DVD",
+        "8× Xanax",
+        "Lambrini Torobravo"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        },
+        {
+          "itemId": 366,
+          "name": "Erotic DVD",
+          "qty": 2
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 8
+        },
+        {
+          "itemId": 521,
+          "name": "Lambrini Torobravo",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 61147705,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 7,
+      "cash": 27000000,
+      "items": [
+        "Erotic DVD",
+        "7× Xanax",
+        "800× Cannabis",
+        "100× Blood Bag : O+",
+        "Weston Marlin 177",
+        "Lolo 458"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 366,
+          "name": "Erotic DVD",
+          "qty": 1
+        },
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 7
+        },
+        {
+          "itemId": 196,
+          "name": "Cannabis",
+          "qty": 800
+        },
+        {
+          "itemId": 738,
+          "name": "Blood Bag : O+",
+          "qty": 100
+        },
+        {
+          "itemId": 517,
+          "name": "Weston Marlin 177",
+          "qty": 1
+        },
+        {
+          "itemId": 520,
+          "name": "Lolo 458",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 50850555,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 8,
+      "cash": 23500000,
+      "items": [
+        "6× Xanax",
+        "100× Cannabis",
+        "100× Blood Bag : O+",
+        "Six-Pack of Energy Drink"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 6
+        },
+        {
+          "itemId": 196,
+          "name": "Cannabis",
+          "qty": 100
+        },
+        {
+          "itemId": 738,
+          "name": "Blood Bag : O+",
+          "qty": 100
+        },
+        {
+          "itemId": 818,
+          "name": "Six-Pack of Energy Drink",
+          "qty": 1
+        }
+      ],
+      "estimatedValue": 44685478,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 9,
+      "cash": 19000000,
+      "items": [
+        "5× Xanax",
+        "500× Cannabis",
+        "100× Blood Bag : O+",
+        "500× Bottle of Beer"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 5
+        },
+        {
+          "itemId": 196,
+          "name": "Cannabis",
+          "qty": 500
+        },
+        {
+          "itemId": 738,
+          "name": "Blood Bag : O+",
+          "qty": 100
+        },
+        {
+          "itemId": 180,
+          "name": "Bottle of Beer",
+          "qty": 500
+        }
+      ],
+      "estimatedValue": 30938080,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    },
+    {
+      "place": 10,
+      "cash": 14500000,
+      "items": [
+        "4× Xanax",
+        "425× Cannabis",
+        "100× Blood Bag : O+",
+        "500× Bottle of Beer"
+      ],
+      "itemAllocations": [
+        {
+          "itemId": 206,
+          "name": "Xanax",
+          "qty": 4
+        },
+        {
+          "itemId": 196,
+          "name": "Cannabis",
+          "qty": 425
+        },
+        {
+          "itemId": 738,
+          "name": "Blood Bag : O+",
+          "qty": 100
+        },
+        {
+          "itemId": 180,
+          "name": "Bottle of Beer",
+          "qty": 500
+        }
+      ],
+      "estimatedValue": 24782564,
+      "valuationDate": "2026-12-22T06:00:24.471Z"
+    }
+  ],
   "donations": [
     {
       "name": "Rydogry1",
@@ -554,7 +919,7 @@
     }
   ],
   "prizeFraction": 0.3333333333333333,
-  "prizeCount": null,
+  "prizeCount": 10,
   "handicap": false,
   "rosterLocked": true,
   "valuationDate": "2026-12-22T06:00:24.471Z"
