@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildDirectory,bestLaps,summarize} from '../race-control/driver-profiles.mjs';
+import {buildDirectory,bestLaps,summarize,recordBook} from '../race-control/driver-profiles.mjs';
 const fall=JSON.parse(readFileSync(new URL('../seasons/fall-2026/data.json',import.meta.url)));
 const winter=JSON.parse(readFileSync(new URL('../seasons/winter-2026/data.json',import.meta.url)));
 test('career registry joins registered drivers by stable ID, excluding guest entrants',()=>{
@@ -38,4 +38,21 @@ test('personal bests separate seasons and tracks',()=>{
  const r=(season,track,lap)=>({season,track,lap,status:'Finished'});
  const result=bestLaps([r('fall','Uptown',20),r('fall','Uptown',19),r('winter','Uptown',21),r('winter','Docks',35)]);
  assert.equal(result.length,3);assert.equal(result.find(x=>x.season==='fall').lap,19);
+});
+
+test('record book separates season lap marks, credits ties and resets streaks',()=>{
+ const season={schedule:[{round:1,track:'Uptown'},{round:2,track:'Uptown'}]};
+ const entries=[{id:'1',name:'A'},{id:'2',name:'B'}];
+ const results=(win,lap=10)=>[{id:'1',pos:win?1:2,time:win?100:101,lap,scored:win?100:101},{id:'2',pos:win?2:1,time:win?102:100,lap,scored:win?102:100}];
+ const fallData={drivers:entries,races:[{round:1,track:'Uptown',results:results(true,9)}]};
+ const d=buildDirectory(season,entries,[{round:1,results:results(true)},{round:2,results:results(false)}],fallData);
+ const winterBook=recordBook(d,'winter'),all=recordBook(d,'all'),fallBook=recordBook(d,'fall');
+ assert.equal(winterBook.rounds,2);assert.equal(all.rounds,3);assert.equal(fallBook.rounds,1);
+ assert.equal(winterBook.leaders.find(x=>x.label==='Most wins').holders.length,2);
+ assert.equal(all.leaders.find(x=>x.label==='Most wins').value,2);
+ assert.equal(all.leaders.find(x=>x.label==='Longest win streak').value,1);
+ assert.equal(all.laps.length,2);assert.equal(all.laps.find(x=>x.season==='fall').lap,9);
+ assert.equal(winterBook.laps[0].holders.length,2);
+ assert.equal(winterBook.moments.find(x=>x.label==='Closest victory').entry.gap,1);
+ assert.equal(winterBook.moments.find(x=>x.label==='Largest victory margin').entry.gap,2);
 });

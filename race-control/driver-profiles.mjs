@@ -43,3 +43,51 @@ export function bestLaps(rows){
  }
  return [...byTrack.values()].sort((a,b)=>a.track.localeCompare(b.track)||a.season.localeCompare(b.season));
 }
+
+/** Leaderboard records for a selected set of published seasons. All race-time
+ * comparisons are within one event; lap marks are kept separate by season. */
+export function recordBook(directory,scope="winter"){
+ const people=directory.map(p=>({...p,rows:p.rows.filter(r=>scope==="all"||r.season===scope)})).filter(p=>p.rows.length);
+ const events=new Map();
+ for(const p of people)for(const r of p.rows){const key=r.season+"|"+r.round;const list=events.get(key)??[];list.push({...r,id:p.id,name:p.name});events.set(key,list)}
+ const seasons=[...new Set(people.flatMap(p=>p.rows.map(r=>r.season)))];
+ const minFinishes=Math.max(1,Math.ceil(events.size/2));
+ function streak(rows,predicate){let count=0,best=0,lastSeason=null;for(const r of [...rows].sort((a,b)=>a.season.localeCompare(b.season)||a.round-b.round)){if(r.season!==lastSeason){count=0;lastSeason=r.season}count=predicate(r)?count+1:0;best=Math.max(best,count)}return best}
+ const stats=people.map(p=>({...p,stat:summarize(p.rows),topTen:p.rows.filter(r=>finished(r)&&measured(r.pos)&&r.pos<=10).length,winStreak:streak(p.rows,r=>finished(r)&&r.pos===1),podiumStreak:streak(p.rows,r=>finished(r)&&measured(r.pos)&&r.pos<=3),finishStreak:streak(p.rows,finished)}));
+ function leader(label,unit,value,{ascending=false,qualify=()=>true,note="",digits=0}={}){
+  const candidates=stats.filter(qualify).map(p=>({id:p.id,name:p.name,value:value(p)})).filter(p=>measured(p.value));
+  candidates.sort((a,b)=>(ascending?a.value-b.value:b.value-a.value)||a.name.localeCompare(b.name));
+  const top=candidates[0]?.value??null;
+  return {label,unit,note,digits,value:top,holders:top==null?[]:candidates.filter(p=>Math.abs(p.value-top)<1e-9)};
+ }
+ const leaders=[
+  leader("Most wins","wins",p=>p.stat.wins),
+  leader("Most podiums","podiums",p=>p.stat.podiums),
+  leader("Most fastest laps","fastest laps",p=>p.stat.fastest),
+  leader("Most top-10 finishes","top-10 finishes",p=>p.topTen),
+  leader("Most starts","starts",p=>p.stat.starts),
+  leader("Best average finish","avg. position",p=>p.stat.average,{ascending:true,qualify:p=>p.stat.finishes>=minFinishes,note:"Minimum "+minFinishes+" classified "+(minFinishes===1?"finish":"finishes"),digits:2}),
+  leader("Longest win streak","consecutive wins",p=>p.winStreak,{note:"Resets each season"}),
+  leader("Longest podium streak","consecutive podiums",p=>p.podiumStreak,{note:"Resets each season"}),
+  leader("Longest finishing streak","consecutive finishes",p=>p.finishStreak,{note:"Resets each season"})
+ ];
+ const laps=new Map(),winningGaps=[],closeFinishes=[];
+ const gap=(a,b)=>Math.max(0,Math.round((b.time-a.time)*1000)/1000);
+ for(const list of events.values()){
+  const valid=list.filter(r=>finished(r));
+  for(const r of valid){
+   if(!r.track||!measured(r.lap))continue;
+   const key=r.season+"|"+r.track;const existing=laps.get(key);
+   if(!existing||r.lap<existing.lap)laps.set(key,{track:r.track,season:r.season,label:r.label,lap:r.lap,holders:[r]});
+   else if(r.lap===existing.lap&&!existing.holders.some(x=>x.id===r.id))existing.holders.push(r);
+  }
+  const classified=valid.filter(r=>measured(r.time)&&measured(r.pos)).sort((a,b)=>a.pos-b.pos);
+  for(let i=1;i<classified.length;i++){
+   const a=classified[i-1],b=classified[i];if(b.pos!==a.pos+1||b.time<a.time)continue;
+   const entry={gap:gap(a,b),first:a,second:b};
+   closeFinishes.push(entry);if(a.pos===1&&b.pos===2)winningGaps.push(entry);
+  }
+ }
+ const sortedClose=closeFinishes.sort((a,b)=>a.gap-b.gap),sortedWins=winningGaps.sort((a,b)=>a.gap-b.gap);
+ return {rounds:events.size,seasons,leaders,laps:[...laps.values()].sort((a,b)=>b.season.localeCompare(a.season)||a.track.localeCompare(b.track)),moments:[{label:"Closest victory",entry:sortedWins[0]??null},{label:"Largest victory margin",entry:sortedWins.at(-1)??null},{label:"Closest finish",entry:sortedClose[0]??null}]};
+}

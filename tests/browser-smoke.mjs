@@ -53,7 +53,22 @@ for(const width of [1440,390]){
  await page.locator('#directoryView').waitFor();
  await page.locator('#directorySeason').selectOption('fall');
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),fall.drivers.length);
+ await page.locator('button[data-tab="records"]').click();
+ assert.equal(await page.locator('#recordCards .record-card').count(),9);
+ assert.equal(await page.locator('#momentCards .record-card').count(),3);
+ await page.locator('#recordScope').selectOption('fall');
+ assert.equal(await page.locator('#trackCards .track-record').count(),16);
+ await page.locator('#recordScope').selectOption('all');
+ assert.ok((await page.locator('#recordScopeNote').innerText()).includes('Fall and Winter'));
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'record book overflow');
  await page.locator('button[data-tab="prizes"]').click();
+ assert.equal(await page.locator('#prizeTable .prize-card').count(),D.prizes.length);
+ if(D.races.some(r=>r.status==='complete')&&D.prizes.length){
+  assert.ok((await page.locator('#prizeProjectionNote').innerText()).includes('Projected recipients'));
+  assert.ok((await page.locator('#prizeTable .prize-card').first().innerText()).includes('Projected recipient'));
+  assert.ok(await page.locator('#prizeTable .prize-card').first().locator('.prize-recipient a').count());
+ }
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'prize cards overflow');
  assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+recorded).toLocaleString('en-US')));
  assert.ok(!(await page.locator('#pool').innerText()).includes('Current item value'));
  assert.ok(!(await page.locator('#pool').innerText()).includes('Current prize pool'));
