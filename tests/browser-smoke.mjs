@@ -51,7 +51,7 @@ for(const width of [1440,390]){
  }
  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
  assert.equal(download.suggestedFilename(),'data.json');
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'admin page overflow');
+ const overflow=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none').slice(0,15).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right)])}));assert.ok(overflow.width<=overflow.viewport+1,'admin page overflow '+JSON.stringify(overflow));
  assert.deepEqual(errors,[]);console.log(width+'px: public hub, roster, current prize pool, donations, prize edit, preview and JSON export passed');
  await page.close();
 }
