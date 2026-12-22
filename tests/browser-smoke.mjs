@@ -56,9 +56,12 @@ for(const width of [1440,390]){
  assert.ok(!(await page.locator('#pool').innerText()).includes('Current prize pool'));
  await page.locator('button[data-tab="donations"]').click();
  assert.ok((await page.locator('#donationTotals').innerText()).includes('$'+donated.toLocaleString('en-US')));
- assert.ok((await page.locator('#donorTable thead').innerText()).toUpperCase().includes('TOTAL DONATED'));
+ assert.equal(await page.locator('#donorTable .donor-card').count(),D.donations.length);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'donations page overflow');
  const donor=D.donations[0];const donorTotal=donor.cash+donor.items.reduce((s,i)=>s+(i.recordedValue??0),0);
- assert.ok((await page.locator('#donorTable tbody tr').first().innerText()).includes('$'+donorTotal.toLocaleString('en-US')));
+ const donorCard=page.locator('#donorTable .donor-card').filter({has:page.getByText(donor.name,{exact:true})});
+ assert.ok((await donorCard.locator('.donor-amount').innerText()).includes('$'+donorTotal.toLocaleString('en-US')));
+ if(donor.items.length){await donorCard.locator('summary').click();assert.equal(await donorCard.locator('li:visible').count(),donor.items.length);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'expanded donation detail overflow');}
  await page.locator('button[data-tab="schedule"]').click();
  assert.equal(await page.locator('.scheduleCard').count(),D.schedule.length);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'public page overflow');
