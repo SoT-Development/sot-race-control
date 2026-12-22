@@ -16,7 +16,7 @@ The rules and initial registrations were migrated from the organizer's December 
 
 Open `race-control/index.html` via a local HTTP server (from repo root: `python -m http.server 8000`, then `http://localhost:8000/race-control/`) or via the eventual GitHub Pages URL. This is an offline-first working-copy editor, not an authenticated server. It does not grant anyone repository write access. Do not upload raw payment messages, private race links, passwords or API credentials. A public Torn key can be entered in the API settings for direct Torn lookups and is never persisted.
 
-- Registration names and registered vehicle models are public championship data, not raw payment logs. 21 IDs were matched to the historical Fall roster; 10 require exact player lookup. The dashboard can resolve names or verify individual IDs through the API. Results cannot be imported until all IDs are resolved.
+- Registration names and registered vehicle models are public championship data, not raw payment logs. 21 IDs were matched to the historical Fall roster; the December 22 live preflight resolved the other 10 via exact Torn name lookup. The dashboard can resolve names or verify individual IDs through the API. Results cannot be imported until all IDs are resolved.
 - Import a completed Torn race by explicit ID and schedule round; preview finisher/DNS/DNF scoring, guests, and vehicle discrepancy flags before accepting. The tool cannot prove car upgrades or model where the API omits details; organizers must verify vehicle compliance. Do not assume an unreturned car is stock.
 - Donation lots have quantities, historical values, and separate current market values. Refresh from the Torn items catalog or import JSON. Exact normalized names only; unresolved/zero/missing prices stay pending rather than inventing totals.
 - Set eligible prize places and allocations; validate against cash pool before export. Item allocation is organizer-reviewed; the editor does not enforce item inventory conservation.
@@ -34,7 +34,7 @@ node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID
 node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID --apply
 ```
 
-Without `--apply`, the CLI previews only. Explicit round and ID prevent unrelated races from being automatically treated as championship rounds. Vehicle-review flags prevent applying unless reviewed (`--approve-car-review`). The ID/market calls need an authorized key; live response validation is still required. Automatic discovery of race IDs is deliberately not enabled yet, as actual event names/IDs and match criteria have not been verified. When the CLI applies, only the current season file changes; commit it through the normal Git workflow.
+Without `--apply`, the CLI previews only. Explicit round and ID prevent unrelated races from being automatically treated as championship rounds. Vehicle-review flags prevent applying unless reviewed (`--approve-car-review`). The December 22 live preflight verified the Public API key, resolved all 31 IDs and refreshed all 19 donation lots. Live race-response validation remains required. Automatic discovery of race IDs is deliberately not enabled yet, as actual event names/IDs and match criteria have not been verified. When the CLI applies, only the current season file changes; commit it through the normal Git workflow.
 
 A dispatched automation can fetch the explicit race ID or resolve IDs/refresh item values, validate and commit changes to the selected branch; see the workflow. It requires a repository Actions secret named TORN_API_KEY and write permission. Do not place a key in any source file. GitHub Pages deployment is separate from saving changes and must be verified before making the hub live.
 
@@ -42,4 +42,4 @@ A dispatched automation can fetch the explicit race ID or resolve IDs/refresh it
 
 `entries` stores id, name, car, paid, fee and idVerified. Non-numeric temporary IDs are allowed only for unresolved registrations before results; no fake Torn IDs. `races` stores the actual completed round ID and raw results (seconds); missed results are derived from the roster. `donations` stores cash and structured item lots. `prizes` stores place, cash and item descriptions. `prizeCount` and `prizesConfirmed` remain unset/false until organizer confirmation. Keep entries fixed after scoring begins. Do not replace previously published race results silently.
 
-The current branch is a review build. No live race result or current price has been invented. The public site will show pending results and valuations until verified.
+The current branch is a review build. The preflight updated IDs and live market prices directly from Torn; no race result has been invented. The public site will show pending results until verified.
