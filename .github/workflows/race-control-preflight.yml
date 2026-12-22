@@ -1,0 +1,43 @@
+name: Race Control preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/race-control-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: race-control-preflight
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: racing-hub-winter-2026
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm reviewed branch and run regression tests
+        run: |
+          test "$(git rev-parse HEAD)" = c1e8cc9002e0547bdf2b536f47aeb624abe82f85
+          node --test tests/race-control.test.mjs
+      - name: Resolve player IDs and refresh current item valuations
+        env:
+          TORN_API_KEY: ${{ secrets.TORN_API_KEY }}
+        run: |
+          test -n "$TORN_API_KEY" || { echo "TORN_API_KEY is missing"; exit 1; }
+          node race-control/cli.mjs --resolve-ids --refresh-values --apply
+          node --test tests/race-control.test.mjs
+      - name: Commit validated data only to the review branch
+        run: |
+          git diff --check
+          git diff --quiet -- seasons/winter-2026/data.json && exit 0
+          git config user.name "SoT Race Control"
+          git config user.email "race-control@users.noreply.github.com"
+          git add seasons/winter-2026/data.json
+          git commit -m "Race Control: resolve registered IDs and refresh Torn item market prices"
+          git push origin HEAD:refs/heads/racing-hub-winter-2026
