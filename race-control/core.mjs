@@ -1,4 +1,5 @@
 /* Race Control 2.0 — shared, pure validation and import logic. */
+import {sameRegisteredCar} from "./car-catalog.mjs";
 export const norm = s => String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').trim().toLowerCase().replace(/\s+/g,' ');
 const integer = x => Number.isSafeInteger(x), positive = x => typeof x==='number' && Number.isFinite(x) && x>0;
 const digits = x => /^\d+$/.test(String(x??'')) && Number(x)>0;
@@ -107,8 +108,9 @@ export function importRace(d,round,raceId,payload){
   const dnf=x.has_crashed===true||x.crashed===true||x.dnf===true||x.has_crashed===1;
   const time=getNumber(x,['race_time','time','total_time']),lap=getNumber(x,['best_lap_time','best_lap','fastest_lap','lap']),pos=getNumber(x,['position','place','rank']);
   assert(dnf||(positive(time)&&integer(pos)&&pos>0),'Incomplete finisher result: '+id);
-  const car=x.car?.name??x.car_name??(typeof x.car==='string'?x.car:null);
-  return {id,name:e?.name??x.driver_name??x.name??x.username??x.driver?.name??id,pos,time,lap,dnf,car:car??null};
+  const car=x.car_item_name??x.car?.name??x.car_name??(typeof x.car==='string'?x.car:null);
+  const itemId=Number(x.car_item_id??x.car?.item_id);const carItemId=Number.isSafeInteger(itemId)&&itemId>0?itemId:null;
+  return {id,name:e?.name??x.driver_name??x.name??x.username??x.driver?.name??id,pos,time,lap,dnf,car:car??null,carItemId};
  });
  const record={id:String(raceId),round:s.round,status:'complete',title:raw.title??raw.name??s.track,laps:s.laps,results};
  const copy=clone(d);copy.races.push(record);copy.races.sort((a,b)=>a.round-b.round);validate(copy);return copy;
@@ -117,7 +119,7 @@ export function reviewRace(d,round){
  const r=d.races.find(x=>x.round===Number(round));if(!r||r.status!=='complete')return null;
  const byId=new Map(r.results.map(x=>[String(x.id),x])), registered=new Set(d.entries.map(x=>String(x.id)));
  const finish=r.results.filter(x=>registered.has(String(x.id))&&!x.dnf&&positive(x.time));const last=Math.max(...finish.map(x=>x.time));
- const result=d.entries.map(e=>{let x=byId.get(String(e.id));let status=!x?'DNS':x.dnf?'DNF':'FIN';return {name:e.name,id:e.id,status,time:status==='FIN'?x.time:last+(status==='DNS'?d.missPenalty:d.dnfPenalty),carMismatch:!!(x?.car&&norm(x.car)!==norm(e.car))}});
+ const result=d.entries.map(e=>{let x=byId.get(String(e.id));let status=!x?'DNS':x.dnf?'DNF':'FIN';return {name:e.name,id:e.id,status,time:status==='FIN'?x.time:last+(status==='DNS'?d.missPenalty:d.dnfPenalty),carMismatch:!!(x&&(x.car||x.carItemId)&&!sameRegisteredCar(e.car,x.car,x.carItemId))}});
  return {last,result,guests:r.results.filter(x=>!registered.has(String(x.id))).map(x=>x.name)};
 }
 export function summary(d,round){

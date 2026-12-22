@@ -34,11 +34,14 @@ for(const width of [1440,390]){
  await page.locator('button[data-tab="directory"]').click();
  await page.locator('#directoryGrid .driver-card').first().waitFor();
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),ids.size);
+ assert.equal(await page.locator('#directoryGrid .driver-card img').count(),D.entries.length);
  await page.locator('#directorySearch').fill('1556020');
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),1);
  await page.locator('#directoryGrid .driver-card').click();
  await page.locator('#profileView h2').getByText('fullonninja17',{exact:true}).waitFor();
  assert.match(await page.locator('#profileView').innerText(),/CHAMPION/);
+ assert.equal(await page.locator('#profileView img').getAttribute('src'),'https://www.torn.com/images/items/496/large.png');
+ assert.equal(await page.locator('#profileView img').getAttribute('alt'),'Vita Bravo');
  assert.equal(await page.locator('#profileLog tbody tr').count(),16+D.races.filter(r=>r.status==='complete').length);
  await page.locator('#profileSeason').selectOption('fall');
  assert.equal(await page.locator('#profileLog tbody tr').count(),16);

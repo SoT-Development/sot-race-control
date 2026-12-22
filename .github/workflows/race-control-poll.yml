@@ -1,8 +1,8 @@
 name: Race Control linked race polling
 on:
   push:
-    branches: [racing-hub-winter-2026]
-    paths: ['.github/workflows/race-control-poll.yml']
+    branches: [main, racing-hub-winter-2026]
+    paths: ['.github/workflows/race-control-poll.yml', 'race-control/poll-races.mjs']
   schedule:
     - cron: '*/10 6-8 * * 2,3,4'
   workflow_dispatch:

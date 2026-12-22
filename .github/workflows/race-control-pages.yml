@@ -39,7 +39,7 @@ jobs:
           mkdir -p _site/race-control
           cp index.html data.json _site/
           cp -r seasons _site/
-          cp race-control/index.html race-control/core.mjs race-control/driver-profiles.mjs _site/race-control/
+          cp race-control/index.html race-control/core.mjs race-control/driver-profiles.mjs race-control/car-catalog.mjs _site/race-control/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

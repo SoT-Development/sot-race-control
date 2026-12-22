@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validate,finance,clone,setId,resolveIds,revalue,importRace,reviewRace,summary} from '../race-control/core.mjs';
+import {carFor,sameRegisteredCar} from '../race-control/car-catalog.mjs';
 const imported=JSON.parse(await readFile(new URL('./migration-fixture.json',import.meta.url)));
 test('workbook migration totals and rules',()=>{
  validate(imported);
@@ -51,4 +52,14 @@ test('explicitly linked race rejects mismatched ID/title',()=>{
  assert.throws(()=>importRace(d,1,'100',raw),/title/);
  const match=clone(raw);match.race.title='SoT-Winter Series Race 1 ';
  assert.equal(importRace(d,1,'100',match).races.length,1)
+});
+
+test('registered Class E model art and API car item IDs are recognized',()=>{
+ assert.equal(carFor('Vita Bravo').image,'https://www.torn.com/images/items/496/large.png');
+ assert.equal(carFor('Cagoutte').id,498);assert.equal(carFor('Çagoutte 10-6').id,498);
+ assert.ok(sameRegisteredCar('Cagoutte','Çagoutte 10-6',498));
+ assert.ok(!sameRegisteredCar('Vita Bravo','Vita Bravo',500));
+ assert.ok(!sameRegisteredCar('Bedford Racer','Vita Bravo',496));
+ const d=fixture(), payload=clone(raw); d.entries[0].car='Cagoutte'; payload.race.results[0].car_item_id=498;payload.race.results[0].car_item_name='Çagoutte 10-6';
+ const imported=importRace(d,1,'100',payload);assert.equal(imported.races[0].results[0].carItemId,498);assert.equal(reviewRace(imported,1).result[0].carMismatch,false);
 });
