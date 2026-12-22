@@ -59,8 +59,9 @@ for(const width of [1440,390]){
  await page.locator('button[data-tab="donors"]').click();assert.equal(await page.locator('#donorTable').getByText('Lambrini Torobravo',{exact:true}).count(),1);
  await page.locator('button[data-tab="prizes"]').click();
  if(D.prizeCount==null){await page.locator('#prizeCount').fill('10');await page.locator('#saveCount').click()}
- await page.locator('#place').fill('1');await page.locator('#pCash').fill('100000000');await page.locator('#savePrize').click();
- assert.ok((await page.locator('#prizeTable').innerText()).includes('$100,000,000'));
+ const editCash=D.prizes.find(p=>p.place===1)?.cash;const testCash=editCash==null?Math.min(100000000,cash):Math.max(0,editCash-1);
+ await page.locator('#place').fill('1');await page.locator('#pCash').fill(String(testCash));await page.locator('#savePrize').click();
+ assert.ok((await page.locator('#prizeTable').innerText()).includes('$'+testCash.toLocaleString('en-US')));
  await page.locator('button[data-tab="races"]').click();
  const unused=D.schedule.find(s=>!D.races.some(r=>r.round===s.round)&&!s.raceId);
  if(unused&&D.entries.every(e=>e.idVerified)){
