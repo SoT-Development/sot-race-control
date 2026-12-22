@@ -13,97 +13,99 @@
       "round": 1,
       "track": "Uptown",
       "laps": 13,
-      "start": "2026-12-21T06:00:00Z"
+      "start": "2026-12-22T06:00:00Z",
+      "raceId": "22084954",
+      "raceTitle": "SoT-Winter Series Race 1"
     },
     {
       "round": 2,
       "track": "Withdrawal",
       "laps": 10,
-      "start": "2026-12-22T06:00:00Z"
+      "start": "2026-12-23T06:00:00Z"
     },
     {
       "round": 3,
       "track": "Underdog",
       "laps": 10,
-      "start": "2026-12-23T06:00:00Z"
+      "start": "2026-12-24T06:00:00Z"
     },
     {
       "round": 4,
       "track": "Parkland",
       "laps": 5,
-      "start": "2026-12-28T06:00:00Z"
+      "start": "2026-12-29T06:00:00Z"
     },
     {
       "round": 5,
       "track": "Docks",
       "laps": 5,
-      "start": "2026-12-29T06:00:00Z"
+      "start": "2026-12-30T06:00:00Z"
     },
     {
       "round": 6,
       "track": "Commerce",
       "laps": 18,
-      "start": "2026-12-30T06:00:00Z"
+      "start": "2026-12-31T06:00:00Z"
     },
     {
       "round": 7,
       "track": "Two Islands",
       "laps": 8,
-      "start": "2027-01-04T06:00:00Z"
+      "start": "2027-01-05T06:00:00Z"
     },
     {
       "round": 8,
       "track": "Industrial",
       "laps": 13,
-      "start": "2027-01-05T06:00:00Z"
+      "start": "2027-01-06T06:00:00Z"
     },
     {
       "round": 9,
       "track": "Vector",
       "laps": 15,
-      "start": "2027-01-06T06:00:00Z"
+      "start": "2027-01-07T06:00:00Z"
     },
     {
       "round": 10,
       "track": "Mudpit",
       "laps": 8,
-      "start": "2027-01-11T06:00:00Z"
+      "start": "2027-01-12T06:00:00Z"
     },
     {
       "round": 11,
       "track": "Hammerhead",
       "laps": 13,
-      "start": "2027-01-12T06:00:00Z"
+      "start": "2027-01-13T06:00:00Z"
     },
     {
       "round": 12,
       "track": "Sewage",
       "laps": 10,
-      "start": "2027-01-13T06:00:00Z"
+      "start": "2027-01-14T06:00:00Z"
     },
     {
       "round": 13,
       "track": "Meltdown",
       "laps": 18,
-      "start": "2027-01-18T06:00:00Z"
+      "start": "2027-01-19T06:00:00Z"
     },
     {
       "round": 14,
       "track": "Stone Park",
       "laps": 10,
-      "start": "2027-01-19T06:00:00Z"
+      "start": "2027-01-20T06:00:00Z"
     },
     {
       "round": 15,
       "track": "Convict",
       "laps": 15,
-      "start": "2027-01-20T06:00:00Z"
+      "start": "2027-01-21T06:00:00Z"
     },
     {
       "round": 16,
       "track": "Speedway",
       "laps": 30,
-      "start": "2027-01-25T06:00:00Z"
+      "start": "2027-01-26T06:00:00Z"
     }
   ],
   "entries": [

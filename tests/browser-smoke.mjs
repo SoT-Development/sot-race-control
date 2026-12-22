@@ -26,7 +26,7 @@ for(const width of [1440,390]){
  assert.ok((await page.locator('#metrics').innerText()).includes(String(D.entries.length)));
  await page.locator('button[data-tab="drivers"]').click();
  assert.equal(await page.locator('#driverTable tbody tr').count(),D.entries.length);
- assert.ok((await page.locator('#driverTable thead').innerText()).includes('Registered car'));
+ assert.ok((await page.locator('#driverTable thead').textContent()).includes('Registered car'));
  await page.locator('button[data-tab="prizes"]').click();
  assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+current).toLocaleString('en-US')));
  await page.locator('button[data-tab="schedule"]').click();
@@ -40,7 +40,7 @@ for(const width of [1440,390]){
  await page.locator('#place').fill('1');await page.locator('#pCash').fill('100000000');await page.locator('#savePrize').click();
  assert.ok((await page.locator('#prizeTable').innerText()).includes('$100,000,000'));
  await page.locator('button[data-tab="races"]').click();
- const unused=D.schedule.find(s=>!D.races.some(r=>r.round===s.round));
+ const unused=D.schedule.find(s=>!D.races.some(r=>r.round===s.round)&&!s.raceId);
  if(unused&&D.entries.every(e=>e.idVerified)){
   await page.locator('#round').selectOption(String(unused.round));await page.locator('#raceId').fill('999999999');
   const payload={race:{id:999999999,status:'finished',laps:unused.laps,track:unused.track,results:[{driver_id:Number(D.entries[0].id),position:1,race_time:1800},{driver_id:Number(D.entries[1].id),has_crashed:true}]}};

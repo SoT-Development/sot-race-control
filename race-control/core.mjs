@@ -86,11 +86,13 @@ export function importRace(d,round,raceId,payload){
  assert(d.entries.every(e=>e.paid&&e.idVerified&&digits(e.id)),'Resolve all missing IDs first');
  const s=d.schedule.find(x=>x.round===Number(round));assert(s,'Unknown round');
  assert(digits(raceId),'Invalid Torn race ID');
+ if(s.raceId)assert(String(s.raceId)===String(raceId),'Race ID does not match linked round');
  assert(!d.races.some(r=>r.round===s.round||String(r.id)===String(raceId)),'Round or race ID already recorded; no overwrite');
  const raw=payload.race??payload;
  const status=String(raw.status??raw.state??'').toLowerCase();
  assert(['finished','complete','completed'].includes(status),'Torn race is not verified finished');
  assert(!raw.id||String(raw.id)===String(raceId),'Race ID mismatch');
+ if(s.raceTitle)assert(norm(raw.title??raw.name)===norm(s.raceTitle),'Race title does not match linked round');
  assert(Number(raw.laps)===s.laps,'Race lap count does not match selected round');
  const track=raw.track?.name??raw.track_name??(typeof raw.track==='string'?raw.track:null);
  if(track)assert(norm(track)===norm(s.track),'Track does not match selected round');

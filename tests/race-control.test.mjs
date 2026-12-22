@@ -45,3 +45,10 @@ test('market valuation retains historical and flags missing listings',()=>{
 });
 test('cash allocations do not exceed the pool',()=>{let d=clone(imported);d.prizes=[{place:1,cash:999999999,items:[]}];assert.throws(()=>validate(d),/exceeds available/);});
 test('live season conforms to contract', async()=>{validate(JSON.parse(await readFile(new URL('../seasons/winter-2026/data.json',import.meta.url))))});
+test('explicitly linked race rejects mismatched ID/title',()=>{
+ const d=fixture();d.schedule[0].raceId='100';d.schedule[0].raceTitle='SoT-Winter Series Race 1';
+ assert.throws(()=>importRace(d,1,'999',raw),/linked round/);
+ assert.throws(()=>importRace(d,1,'100',raw),/title/);
+ const match=clone(raw);match.race.title='SoT-Winter Series Race 1 ';
+ assert.equal(importRace(d,1,'100',match).races.length,1)
+});

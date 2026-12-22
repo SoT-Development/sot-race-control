@@ -5,7 +5,7 @@ Permanent home of Sons of Tornachy racing championships. The root is the current
 ## Winter 2026–27
 
 The rules and initial registrations were migrated from the organizer's December 22 workbook:
-- 16 rounds, Mon/Tue/Wed at 06:00 TCT beginning December 21, with the workbook's lap counts.
+- 16 rounds, Tue/Wed/Thu at 06:00 TCT beginning December 22 (revised Discord announcement supersedes workbook calendar), with the workbook's lap counts.
 - Own stock Class E vehicle, same registered model throughout. No RS handicap or divisions.
 - $2.5M entry fee, all fees enter the prize pool; 31 paid entrants (including BB).
 - Last registered finisher +30s for a miss, +15s for a crash; sixth miss disqualifies. Cancelled rounds do not count.
@@ -34,7 +34,7 @@ node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID
 node race-control/cli.mjs --round 1 --race-id YOUR_RACE_ID --apply
 ```
 
-Without `--apply`, the CLI previews only. Explicit round and ID prevent unrelated races from being automatically treated as championship rounds. Vehicle-review flags prevent applying unless reviewed (`--approve-car-review`). The December 22 live preflight verified the Public API key, resolved all 31 IDs and refreshed all 19 donation lots. Live race-response validation remains required. Automatic discovery of race IDs is deliberately not enabled yet, as actual event names/IDs and match criteria have not been verified. When the CLI applies, only the current season file changes; commit it through the normal Git workflow.
+Without `--apply`, the CLI previews only. Explicit round and ID prevent unrelated races from being automatically treated as championship rounds. Vehicle-review flags prevent applying unless reviewed (`--approve-car-review`). The December 22 live preflight verified the Public API key, resolved all 31 IDs and refreshed all 19 donation lots. Live race-response validation remains required. A read-only discovery workflow has verified Round 1 as Torn race 22084954, SoT-Winter Series Race 1 (13 laps). Future IDs must be reviewed before polling will import them. A scheduled workflow polls explicitly linked rounds, skipping unfinished races; it stops rather than silently approving vehicle mismatches. The schedule starts once the workflow is merged onto the default branch. When the CLI applies, only the current season file changes; commit it through the normal Git workflow.
 
 A dispatched automation can fetch the explicit race ID or resolve IDs/refresh item values, validate and commit changes to the selected branch; see the workflow. It requires a repository Actions secret named TORN_API_KEY and write permission. Do not place a key in any source file. GitHub Pages deployment is separate from saving changes and must be verified before making the hub live.
 
