@@ -19,7 +19,8 @@ const base='http://127.0.0.1:'+server.address().port;
 let browser;try{browser=await chromium.launch({channel:'chrome',headless:true})}catch{browser=await chromium.launch({headless:true})}
 const D=JSON.parse(await readFile('seasons/winter-2026/data.json','utf8'));
 const cash=D.entries.filter(e=>e.paid).reduce((s,e)=>s+e.fee,0)+D.donations.reduce((s,d)=>s+d.cash,0);
-const current=D.donations.flatMap(d=>d.items).reduce((s,x)=>s+(x.marketValue??0),0);
+const recorded=D.donations.flatMap(d=>d.items).reduce((s,x)=>s+(x.recordedValue??0),0);
+const donated=D.donations.reduce((s,d)=>s+d.cash,0)+recorded;
 for(const width of [1440,390]){
  const page=await browser.newPage({viewport:{width,height:900},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/');await page.locator('#metrics').getByText('Registered drivers').waitFor();
@@ -50,7 +51,14 @@ for(const width of [1440,390]){
  await page.locator('#directorySeason').selectOption('fall');
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),fall.drivers.length);
  await page.locator('button[data-tab="prizes"]').click();
- assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+current).toLocaleString('en-US')));
+ assert.ok((await page.locator('#pool').innerText()).includes('$'+(cash+recorded).toLocaleString('en-US')));
+ assert.ok(!(await page.locator('#pool').innerText()).includes('Current item value'));
+ assert.ok(!(await page.locator('#pool').innerText()).includes('Current prize pool'));
+ await page.locator('button[data-tab="donations"]').click();
+ assert.ok((await page.locator('#donationTotals').innerText()).includes('$'+donated.toLocaleString('en-US')));
+ assert.ok((await page.locator('#donorTable thead').innerText()).toUpperCase().includes('TOTAL DONATED'));
+ const donor=D.donations[0];const donorTotal=donor.cash+donor.items.reduce((s,i)=>s+(i.recordedValue??0),0);
+ assert.ok((await page.locator('#donorTable tbody tr').first().innerText()).includes('$'+donorTotal.toLocaleString('en-US')));
  await page.locator('button[data-tab="schedule"]').click();
  assert.equal(await page.locator('.scheduleCard').count(),D.schedule.length);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'public page overflow');
@@ -75,7 +83,7 @@ for(const width of [1440,390]){
  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
  assert.equal(download.suggestedFilename(),'data.json');
  const overflow=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none').slice(0,15).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right)])}));assert.ok(overflow.width<=overflow.viewport+1,'admin page overflow '+JSON.stringify(overflow));
- assert.deepEqual(errors,[]);console.log(width+'px: public hub, roster, current prize pool, donations, prize edit, preview and JSON export passed');
+ assert.deepEqual(errors,[]);console.log(width+'px: public hub, roster, recorded prize pool, donation totals, prize edit, preview and JSON export passed');
  await page.close();
 }
 await browser.close();server.close();
