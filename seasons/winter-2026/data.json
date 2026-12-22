@@ -116,12 +116,12 @@
       "idVerified": true
     },
     {
-      "id": "pending:mazarinen",
+      "id": "4426174",
       "name": "Mazarinen",
       "car": "Vita Bravo",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "3666805",
@@ -148,12 +148,12 @@
       "idVerified": true
     },
     {
-      "id": "pending:bunlengthfrank",
+      "id": "4404436",
       "name": "BunlengthFrank",
       "car": "Edomondo Localé",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "4018080",
@@ -164,12 +164,12 @@
       "idVerified": true
     },
     {
-      "id": "pending:mapangale",
+      "id": "3769530",
       "name": "mapangale",
       "car": "Trident",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "3504237",
@@ -180,12 +180,12 @@
       "idVerified": true
     },
     {
-      "id": "pending:dindjarin",
+      "id": "3275819",
       "name": "DinDjarin",
       "car": "Papani Colé",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "4061966",
@@ -220,12 +220,12 @@
       "idVerified": true
     },
     {
-      "id": "pending:kaldravox",
+      "id": "4397735",
       "name": "Kaldravox",
       "car": "Vita Bravo",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "3634466",
@@ -244,20 +244,20 @@
       "idVerified": true
     },
     {
-      "id": "pending:jamgrenade",
+      "id": "4350060",
       "name": "JamGrenade",
       "car": "Trident",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
-      "id": "pending:jannick0211",
+      "id": "3616034",
       "name": "Jannick0211",
       "car": "Edomondo Localé",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "4134308",
@@ -308,28 +308,28 @@
       "idVerified": true
     },
     {
-      "id": "pending:falaki",
+      "id": "4083835",
       "name": "Falaki",
       "car": "Limoen Saxon",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
-      "id": "pending:shroud",
+      "id": "1436718",
       "name": "Shroud",
       "car": "Edomondo Localé",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
-      "id": "pending:schaktacula",
+      "id": "4383377",
       "name": "schaktacula",
       "car": "Papani Colé",
       "paid": true,
       "fee": 2500000,
-      "idVerified": false
+      "idVerified": true
     },
     {
       "id": "4315564",
@@ -367,73 +367,97 @@
           "name": "Colina Tanprice",
           "qty": 2,
           "recordedValue": 94579982,
-          "marketValue": null
+          "marketValue": 94719178,
+          "itemId": 511,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Cannabis",
           "qty": 1000,
           "recordedValue": 11004000,
-          "marketValue": null
+          "marketValue": 10816000,
+          "itemId": 196,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Strippogram Voucher",
           "qty": 1,
           "recordedValue": 18529078,
-          "marketValue": null
+          "marketValue": 18151833,
+          "itemId": 1029,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Xanax",
           "qty": 70,
           "recordedValue": 58116170,
-          "marketValue": null
+          "marketValue": 59102120,
+          "itemId": 206,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Hot Foil Stamper",
           "qty": 3,
           "recordedValue": 24202203,
-          "marketValue": null
+          "marketValue": 33917022,
+          "itemId": 1315,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Six-Pack of Energy Drink",
           "qty": 1,
           "recordedValue": 13422724,
-          "marketValue": null
+          "marketValue": 13216982,
+          "itemId": 818,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Blood Bag : O+",
           "qty": 400,
           "recordedValue": 7501600,
-          "marketValue": null
+          "marketValue": 7284000,
+          "itemId": 738,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Business Class Ticket",
           "qty": 1,
           "recordedValue": 6206587,
-          "marketValue": null
+          "marketValue": 6179857,
+          "itemId": 396,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Cannabis",
           "qty": 825,
           "recordedValue": 8954550,
-          "marketValue": null
+          "marketValue": 8923200,
+          "itemId": 196,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Bottle of Beer",
           "qty": 1000,
           "recordedValue": 973000,
-          "marketValue": null
+          "marketValue": 975000,
+          "itemId": 180,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Six-Pack of Energy Drink",
           "qty": 5,
           "recordedValue": 66602630,
-          "marketValue": null
+          "marketValue": 66084910,
+          "itemId": 818,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Donator Pack",
           "qty": 1,
           "recordedValue": 24434485,
-          "marketValue": null
+          "marketValue": 24374289,
+          "itemId": 283,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         }
       ]
     },
@@ -445,13 +469,17 @@
           "name": "Xanax",
           "qty": 10,
           "recordedValue": 8312000,
-          "marketValue": null
+          "marketValue": 8443160,
+          "itemId": 206,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Donator Pack",
           "qty": 3,
           "recordedValue": 73922817,
-          "marketValue": null
+          "marketValue": 73122867,
+          "itemId": 283,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         }
       ]
     },
@@ -478,7 +506,9 @@
           "name": "Erotic DVD",
           "qty": 5,
           "recordedValue": 20083850,
-          "marketValue": null
+          "marketValue": 20175200,
+          "itemId": 366,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         }
       ]
     },
@@ -490,25 +520,33 @@
           "name": "Lambrini Torobravo",
           "qty": 1,
           "recordedValue": 3606115,
-          "marketValue": null
+          "marketValue": 3606115,
+          "itemId": 521,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Lolo 458",
           "qty": 1,
           "recordedValue": 1115205,
-          "marketValue": null
+          "marketValue": 1115205,
+          "itemId": 520,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Weston Marlin 177",
           "qty": 1,
           "recordedValue": 2316298,
-          "marketValue": null
+          "marketValue": 2316298,
+          "itemId": 517,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         },
         {
           "name": "Vita Bravo",
           "qty": 1,
           "recordedValue": 7918166,
-          "marketValue": null
+          "marketValue": 7918166,
+          "itemId": 496,
+          "valuedAt": "2026-12-22T06:00:24.471Z"
         }
       ]
     }
@@ -517,5 +555,5 @@
   "prizeCount": null,
   "handicap": false,
   "rosterLocked": true,
-  "valuationDate": null
+  "valuationDate": "2026-12-22T06:00:24.471Z"
 }
