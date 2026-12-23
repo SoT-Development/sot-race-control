@@ -21,7 +21,9 @@
       "round": 2,
       "track": "Withdrawal",
       "laps": 10,
-      "start": "2026-12-23T06:00:00Z"
+      "start": "2026-12-23T06:00:00Z",
+      "raceId": "22102051",
+      "raceTitle": "SoT winter series race 2"
     },
     {
       "round": 3,
