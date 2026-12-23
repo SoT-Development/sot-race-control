@@ -21,11 +21,26 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {torn} from './race-control/core.mjs';
+          const key=process.env.TORN_API_KEY;
+          const scheduled=Date.parse('2026-12-23T06:00:00Z')/1000;
           const now=Math.floor(Date.now()/1000);
-          const data=await torn('/racing/races',process.env.TORN_API_KEY,{cat:'custom',limit:100,sort:'desc',from:now-7200});
-          const races=data.races??data;
-          if(!Array.isArray(races))throw Error('Unexpected race listing format');
-          const candidates=races.filter(r=>/\bsot\b|winter|tornachy|sprint/i.test(String(r.title??r.name??'')));
-          for(const r of candidates)console.log(JSON.stringify({id:r.id??r.race_id,title:r.title??r.name,status:r.status??r.state,track:r.track?.name??r.track_name??r.track,laps:r.laps,start:r.started_at??r.start_time??r.timestamp}));
-          console.log('Custom races checked:',races.length,'championship candidates:',candidates.length);
+          const seen=new Map();
+          // Search bounded windows around the scheduled start; never treat an unrelated race as Round 2.
+          for(let from=scheduled-3600;from<Math.min(now,scheduled+10800);from+=900){
+            const data=await torn('/racing/races',key,{cat:'custom',limit:100,sort:'asc',from,to:Math.min(from+899,now)});
+            const races=data.races??data;
+            if(!Array.isArray(races))throw Error('Unexpected race listing format');
+            const matches=races.filter(r=>/\bsot\b|winter|tornachy|sprint/i.test(String(r.title??r.name??'')));
+            for(const r of matches)seen.set(String(r.id??r.race_id),r);
+            if([...seen.values()].some(r=>String(r.title??r.name??'').trim().toLowerCase()==='sot-winter series race 2'))break;
+            if(races.length===100)console.log('Window reached 100 results:',new Date(from*1000).toISOString());
+          }
+          console.log('Round 2 discovery candidates:',seen.size);
+          for(const r of seen.values()){
+            const id=r.id??r.race_id;
+            console.log('CANDIDATE',JSON.stringify({id,title:r.title??r.name,status:r.status??r.state,track:r.track?.name??r.track_name??r.track??r.track_id,laps:r.laps,start:r.started_at??r.start_time??r.timestamp}));
+            if(!/race\s*2\b|round\s*2\b/i.test(String(r.title??r.name??'')))continue;
+            const detail=await torn('/racing/'+encodeURIComponent(id)+'/race',key);const x=detail.race??detail;
+            console.log('RACE DETAIL',JSON.stringify({id:x.id??id,title:x.title??x.name,status:x.status??x.state,track:x.track?.name??x.track_name??x.track??x.track_id,laps:x.laps,start:x.started_at??x.start_time??x.timestamp,results:(x.results??[]).length}));
+          }
           JS
