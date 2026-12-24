@@ -56,3 +56,10 @@ test('record book separates season lap marks, credits ties and resets streaks',(
  assert.equal(winterBook.moments.find(x=>x.label==='Closest victory').entry.gap,1);
  assert.equal(winterBook.moments.find(x=>x.label==='Largest victory margin').entry.gap,2);
 });
+
+test('swapped-car penalty is labelled and raw time is shown but not counted as a classified finish',()=>{
+ const season={schedule:[{round:3,track:'Underdog'}]},standings=[{id:'1',name:'A'}];
+ const p=buildDirectory(season,standings,[{round:3,results:[{id:'1',pos:13,time:1855.068,lap:171.556,missed:true,penaltyReason:'Swapped car violation',scored:1926.392}]}])[0];
+ assert.equal(p.rows[0].penaltyReason,'Swapped car violation');assert.equal(p.rows[0].pos,13);assert.equal(p.rows[0].time,1855.068);assert.equal(p.rows[0].scored,1926.392);
+ assert.equal(p.stats.finishes,0);assert.equal(p.stats.misses,1);assert.equal(bestLaps(p.rows).length,0);
+});

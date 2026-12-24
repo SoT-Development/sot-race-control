@@ -38,8 +38,8 @@ export function validate(d){
   if(r.status==='cancelled')continue;
   assert(digits(r.id)&&!races.has(String(r.id)),'Duplicate or invalid race ID');races.add(String(r.id));
   assert(Array.isArray(r.results)&&r.results.length,'Completed race has no results');
-  const seen=new Set(); for(const x of r.results){assert(digits(x.id)&&!seen.has(String(x.id))&&x.name,'Invalid or repeated result');seen.add(String(x.id));assert(x.dnf===true||positive(x.time),'Finisher missing valid time');assert(x.dnf===true||(integer(x.pos)&&x.pos>0),'Finisher missing position')}
-  assert(r.results.some(x=>!x.dnf&&ids.has(String(x.id))&&positive(x.time)),'No registered finishers to score penalties');
+  const seen=new Set(); for(const x of r.results){assert(digits(x.id)&&!seen.has(String(x.id))&&x.name,'Invalid or repeated result');seen.add(String(x.id));assert(x.dnf===true||positive(x.time),'Finisher missing valid time');assert(x.dnf===true||(integer(x.pos)&&x.pos>0),'Finisher missing position');if(x.penaltyReason==='Swapped car violation'){const e=d.entries.find(e=>String(e.id)===String(x.id));assert(x.missed===true&&x.dnf===false&&e&&!sameRegisteredCar(e.car,x.car,x.carItemId),'Invalid swapped-car penalty')}}
+  assert(r.results.some(x=>!x.missed&&!x.dnf&&ids.has(String(x.id))&&positive(x.time)),'No registered finishers to score penalties');
  }
  if(d.races.some(r=>r.status==='complete'))assert(d.entries.every(e=>e.idVerified&&digits(e.id)&&e.paid),'Resolve and verify all paid registrations before publishing results');
  for(const k of ['missPenalty','dnfPenalty','missLimit'])assert(integer(d[k])&&d[k]>0,'Invalid '+k);
@@ -118,8 +118,8 @@ export function importRace(d,round,raceId,payload){
 export function reviewRace(d,round){
  const r=d.races.find(x=>x.round===Number(round));if(!r||r.status!=='complete')return null;
  const byId=new Map(r.results.map(x=>[String(x.id),x])), registered=new Set(d.entries.map(x=>String(x.id)));
- const finish=r.results.filter(x=>registered.has(String(x.id))&&!x.dnf&&positive(x.time));const last=Math.max(...finish.map(x=>x.time));
- const result=d.entries.map(e=>{let x=byId.get(String(e.id));let status=!x?'DNS':x.dnf?'DNF':'FIN';return {name:e.name,id:e.id,status,time:status==='FIN'?x.time:last+(status==='DNS'?d.missPenalty:d.dnfPenalty),carMismatch:!!(x&&(x.car||x.carItemId)&&!sameRegisteredCar(e.car,x.car,x.carItemId))}});
+ const finish=r.results.filter(x=>registered.has(String(x.id))&&!x.missed&&!x.dnf&&positive(x.time));const last=Math.max(...finish.map(x=>x.time));
+ const result=d.entries.map(e=>{let x=byId.get(String(e.id));let status=!x||x.missed?'DNS':x.dnf?'DNF':'FIN';return {name:e.name,id:e.id,status,time:status==='FIN'?x.time:last+(status==='DNS'?d.missPenalty:d.dnfPenalty),penaltyReason:x?.penaltyReason??null,carMismatch:!!(x&&(x.car||x.carItemId)&&!sameRegisteredCar(e.car,x.car,x.carItemId))}});
  return {last,result,guests:r.results.filter(x=>!registered.has(String(x.id))).map(x=>x.name)};
 }
 export function summary(d,round){

@@ -63,3 +63,12 @@ test('registered Class E model art and API car item IDs are recognized',()=>{
  const d=fixture(), payload=clone(raw); d.entries[0].car='Cagoutte'; payload.race.results[0].car_item_id=498;payload.race.results[0].car_item_name='Çagoutte 10-6';
  const imported=importRace(d,1,'100',payload);assert.equal(imported.races[0].results[0].carItemId,498);assert.equal(reviewRace(imported,1).result[0].carMismatch,false);
 });
+
+test('reviewed swapped-car violation preserves the raw finish and scores last eligible finisher plus 30',()=>{
+ const d=importRace(fixture(),1,'100',raw),x=d.races[0].results.find(x=>x.id==='2');
+ x.missed=true;x.penaltyReason='Swapped car violation';validate(d);
+ const review=reviewRace(d,1),penalized=review.result.find(x=>x.id==='2');
+ assert.equal(x.pos,2);assert.equal(x.time,1810);assert.equal(review.last,1800);
+ assert.equal(penalized.status,'DNS');assert.equal(penalized.time,1830);assert.equal(penalized.penaltyReason,'Swapped car violation');
+ assert.equal(penalized.carMismatch,true);
+});

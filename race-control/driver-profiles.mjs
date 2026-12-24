@@ -25,7 +25,8 @@ export function buildDirectory(winter,standings,rounds,fall=null){
     if(!roster.has(String(x.id))||x.guest||x.intruder)continue;
     const person=people.get(String(x.id));
     const status=x.missed?"Missed":x.dnf?"DNF":"Finished";
-    person.rows.push({season:key,label,round:event.round,track:event.track??info?.track??null,laps:event.laps??info?.laps??null,status,pos:status==="Finished"&&measured(x.pos)?x.pos:null,time:status==="Finished"&&measured(x.time)?x.time:null,lap:status==="Finished"&&measured(x.lap)?x.lap:null,scored:key==="winter"?x.scored??null:x.time??null,fastest:status==="Finished"&&measured(x.lap)&&x.lap===best});
+    const rawResult=status==="Finished"||!!x.penaltyReason;
+    person.rows.push({season:key,label,round:event.round,track:event.track??info?.track??null,laps:event.laps??info?.laps??null,status,penaltyReason:x.penaltyReason??null,pos:rawResult&&measured(x.pos)?x.pos:null,time:rawResult&&measured(x.time)?x.time:null,lap:rawResult&&measured(x.lap)?x.lap:null,scored:key==="winter"?x.scored??null:x.time??null,fastest:status==="Finished"&&measured(x.lap)&&x.lap===best});
    }
   }
  }
