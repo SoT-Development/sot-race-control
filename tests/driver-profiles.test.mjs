@@ -63,3 +63,21 @@ test('swapped-car penalty is labelled and raw time is shown but not counted as a
  assert.equal(p.rows[0].penaltyReason,'Swapped car violation');assert.equal(p.rows[0].pos,13);assert.equal(p.rows[0].time,1855.068);assert.equal(p.rows[0].scored,1926.392);
  assert.equal(p.stats.finishes,0);assert.equal(p.stats.misses,1);assert.equal(bestLaps(p.rows).length,0);
 });
+
+const summer=JSON.parse(readFileSync(new URL('../seasons/summer-2026/data.json',import.meta.url)));
+test('summer scorecard preserves 30 drivers, 16 rounds, 480 scored rows, and original championship totals',()=>{
+ assert.equal(summer.drivers.length,30);assert.equal(summer.races.length,16);assert.equal(summer.races.reduce((n,r)=>n+r.results.length,0),480);
+ assert.equal(summer.drivers[0].historicalName,'Thor333');assert.equal(summer.drivers[0].series_position,1);assert.equal(summer.drivers[0].total_time,63647.22);
+ for(const d of summer.drivers){const rows=summer.races.flatMap(r=>r.results.filter(x=>x.id===d.id));assert.equal(rows.length,16);assert.equal(rows.reduce((n,x)=>n+Math.round(x.scored*100),0),Math.round(d.total_time*100));assert.equal(rows.filter(x=>x.missed).length,d.missed);assert.equal(rows.filter(x=>x.dnf).length,d.dnf);}
+ assert.equal(summer.races.flatMap(r=>r.results).filter(x=>x.lap!=null).length,0);
+ assert.equal(summer.drivers.find(x=>x.historicalName==='CloudyMuffin').id,'4315564');
+ const dir=buildDirectory(winter,winter.entries,[],fall,summer);
+ assert.equal(dir.filter(x=>x.current).length,winter.entries.length);
+ assert.equal(dir.find(x=>x.id==='1556020').seasons.length,3);
+ assert.equal(dir.find(x=>x.id==='4147718').current,undefined);
+ assert.equal(dir.find(x=>x.id==='4315564').rows.filter(x=>x.season==='summer').length,16);
+ assert.equal(recordBook(dir,'summer').rounds,16);assert.equal(recordBook(dir,'summer').laps.length,0);assert.equal(recordBook(dir,'all').rounds,32);
+ assert.equal(dir.find(x=>x.id==='4147718').rows.filter(x=>x.status==='Finished').length,16);
+ assert.equal(dir.find(x=>x.id==='3504237').rows.find(x=>x.season==='summer'&&x.round===13).status,'DNF');
+ assert.equal(dir.find(x=>x.id==='3504237').rows.find(x=>x.season==='summer'&&x.round===13).scored,4389.94);
+});
