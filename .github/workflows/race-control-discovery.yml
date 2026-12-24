@@ -41,6 +41,7 @@ jobs:
             console.log('CANDIDATE',JSON.stringify({id,title:r.title??r.name,status:r.status??r.state,track:r.track?.name??r.track_name??r.track??r.track_id,laps:r.laps,start:r.started_at??r.start_time??r.timestamp}));
             if(!/race\s*3\b|round\s*3\b/i.test(String(r.title??r.name??'')))continue;
             const detail=await torn('/racing/'+encodeURIComponent(id)+'/race',key);const x=detail.race??detail;
+            if(String(id)==='22117026')for(const result of (x.results??[]))console.log('DRIVER',JSON.stringify({id:result.driver_id??result.user_id??result.driver?.id??result.id,name:result.driver_name??result.name??result.driver?.name,position:result.position??result.place??result.rank,race_time:result.race_time??result.time??result.total_time,best_lap:result.best_lap_time??result.best_lap??result.fastest_lap??result.lap,crashed:result.has_crashed??result.crashed??result.dnf,car:result.car_item_name??result.car?.name??result.car_name??result.car,carItemId:result.car_item_id??result.car?.item_id}));
             console.log('RACE DETAIL',JSON.stringify({id:x.id??id,title:x.title??x.name,status:x.status??x.state,track:x.track?.name??x.track_name??x.track??x.track_id,laps:x.laps,start:x.started_at??x.start_time??x.timestamp,results:(x.results??[]).length}));
           }
           JS
