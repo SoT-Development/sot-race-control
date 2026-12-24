@@ -29,7 +29,9 @@
       "round": 3,
       "track": "Underdog",
       "laps": 10,
-      "start": "2026-12-24T06:00:00Z"
+      "start": "2026-12-24T06:00:00Z",
+      "raceId": "22117026",
+      "raceTitle": "Sot WS Race 3"
     },
     {
       "round": 4,
