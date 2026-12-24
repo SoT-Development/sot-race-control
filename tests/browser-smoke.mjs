@@ -60,7 +60,7 @@ for(const width of [1440,390]){
  await page.reload();
  await page.locator('#profileView h2').getByText('fullonninja17',{exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'driver profile overflow');
- await page.locator('.back-link').click();
+ await page.locator('#profileView .back-link').click();
  await page.locator('#directoryView').waitFor();
  await page.locator('#directorySearch').fill('Thor333');
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),0);
