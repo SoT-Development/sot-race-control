@@ -37,7 +37,9 @@
       "round": 4,
       "track": "Parkland",
       "laps": 5,
-      "start": "2026-12-29T06:00:00Z"
+      "start": "2026-12-29T06:00:00Z",
+      "raceId": "22189603",
+      "raceTitle": "SoT Winter Series Race 4"
     },
     {
       "round": 5,
