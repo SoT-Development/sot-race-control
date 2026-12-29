@@ -46,6 +46,22 @@ for(const width of [1440,390]){
  await page.locator('#directoryGrid .driver-card').first().waitFor();
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),D.entries.length);
  assert.equal(await page.locator('#directoryGrid .driver-card img').count(),D.entries.length);
+ // Directory cards expose actual season rankings without creating archive-only profiles.
+ const badges=await page.locator('#directoryGrid .driver-card').evaluateAll(cards=>Object.fromEntries(cards.map(card=>[decodeURIComponent(card.getAttribute('href').split('/').pop()),[...card.querySelectorAll('.driver-card-status .tag')].map(tag=>({text:tag.textContent,classes:[...tag.classList]}))])));
+ for(const entry of D.entries){
+  const id=String(entry.id), tags=badges[id];
+  assert.ok(tags[0].text.startsWith('WINTER ')&&tags[0].classes.includes('good'),'Winter rank missing for '+id);
+  for(const [key,archive] of [['fall',fall],['summer',summer]]){
+   const past=archive.drivers.find(d=>String(d.id)===id);
+   const started=archive.races.some(r=>r.results.some(x=>String(x.id)===id&&!x.missed&&!x.guest&&!x.intruder));
+   const seasonBadge=tags.find(tag=>tag.classes.includes('season-'+key));
+   if(past&&past.series_position>0&&started)assert.equal(seasonBadge?.text,key.toUpperCase()+' #'+past.series_position,'Incorrect '+key+' rank for '+id);
+   else assert.equal(seasonBadge,undefined,'Unexpected '+key+' rank for '+id);
+  }
+ }
+ assert.ok(badges['1556020'].some(tag=>tag.text==='CHAMPION'&&tag.classes.includes('gold')));
+ assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#directoryGrid .driver-card-status')].every(el=>el.scrollWidth<=el.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth+1),'directory badges overflow');
+
  await page.locator('#directorySearch').fill('1556020');
  assert.equal(await page.locator('#directoryGrid .driver-card').count(),1);
  await page.locator('#directoryGrid .driver-card').click();

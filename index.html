@@ -57,7 +57,7 @@ table{font-variant-numeric:tabular-nums}th{font-size:.7rem;font-weight:850;lette
 .driver-card-head{display:flex;gap:11px;align-items:center;min-width:0}.driver-avatar{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;font-size:1.15rem;font-weight:900;letter-spacing:-.06em;font-style:italic;color:#c8efff;background:linear-gradient(135deg,#295573,#102839);border:1px solid #538ba6;border-radius:8px}
 .driver-identity{min-width:0;flex:1}.driver-identity strong{display:block;overflow-wrap:anywhere;color:#effaff;font-size:1.0rem}.driver-identity span{font-size:.64rem;font-weight:700;letter-spacing:.08em;color:#a2bacc}
 .driver-arrow{color:#83d9fa;font-size:1.15rem}
-.driver-card-status{display:flex;min-height:20px;gap:6px;flex-wrap:wrap}
+.driver-card-status{display:flex;min-height:20px;gap:6px;flex-wrap:wrap}.driver-card-status .tag{white-space:nowrap}.driver-card-status .season-fall{background:#64212b;color:#ffc0c9}.driver-card-status .season-summer{background:#63351b;color:#ffd0a0}
 .driver-card-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2b4051;padding-top:11px}.driver-card-stats div{padding-left:8px;border-left:1px solid #2b4051}.driver-card-stats div:first-child{padding-left:0;border:none}.driver-card-stats b,.driver-card-stats span{display:block}.driver-card-stats b{font-size:1.25rem;color:#e3f4fa;font-variant-numeric:tabular-nums}.driver-card-stats span{color:var(--muted);font-size:.7rem}
 #directory{scroll-margin-top:84px}#profileView[hidden],#directoryView[hidden]{display:none}
 .back-link{display:inline-block;margin:7px 0 15px;text-decoration:none;font-weight:700;color:#a5dff6}
@@ -209,11 +209,20 @@ const activeDirectory=()=>directory.filter(p=>p.current);
 const profileEligible=id=>directory.some(p=>p.current&&p.id===String(id));
 const availableSeasons=()=>[summerAvailable?"Summer":null,fallAvailable?"Fall":null,"Winter"].filter(Boolean).join(" + ");
 const metric=(label,value)=>'<div class="card stat-card"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
+function directoryBadges(p){
+ const badges=[tag("WINTER "+(p.current.rank?"#"+p.current.rank:"ROSTER"),"good")];
+ for(const key of ["fall","summer"]){
+  const season=p.seasons.find(s=>s.key===key);
+  if(season&&season.stats.starts>0&&season.rank>0)badges.push(tag(key.toUpperCase()+" #"+season.rank,"season-"+key));
+ }
+ if(p.seasons.some(s=>s.key!=="winter"&&s.rank===1))badges.push(tag("CHAMPION","gold"));
+ return badges.join("");
+}
 function renderDirectory(){
  const q=$("directorySearch").value.trim().toLowerCase(), active=activeDirectory();
  const list=active.filter(p=>p.name.toLowerCase().includes(q)||p.id.includes(q)||p.seasons.some(s=>s.historicalName?.toLowerCase().includes(q)));
  $("directoryCount").textContent=list.length+" of "+active.length+" current drivers · Career records: "+availableSeasons();
- $("directoryGrid").innerHTML=list.length?list.map(p=>'<a class="driver-card" href="#driver/'+encodeURIComponent(p.id)+'"><div class="driver-card-head">'+avatar(p)+'<div class="driver-identity"><strong>'+esc(p.name)+'</strong><span>TORN ID '+esc(p.id)+'</span>'+(p.current?.car?'<span class="driver-car-label">'+esc(carFor(p.current.car)?.name??p.current.car)+'</span>':"")+'</div><span class="driver-arrow">↗</span></div><div class="driver-card-status">'+(p.current?tag("WINTER "+(p.current.rank?"#"+p.current.rank:"ROSTER"),"good"):tag("FALL ARCHIVE"))+(p.seasons.some(s=>s.key!=="winter"&&s.rank===1)?tag("CHAMPION","gold"):"")+'</div><div class="driver-card-stats"><div><b>'+p.stats.starts+'</b><span>Starts</span></div><div><b>'+p.stats.wins+'</b><span>Wins</span></div><div><b>'+p.stats.podiums+'</b><span>Podiums</span></div></div></a>').join(""):empty("No matching drivers.");
+ $("directoryGrid").innerHTML=list.length?list.map(p=>'<a class="driver-card" href="#driver/'+encodeURIComponent(p.id)+'"><div class="driver-card-head">'+avatar(p)+'<div class="driver-identity"><strong>'+esc(p.name)+'</strong><span>TORN ID '+esc(p.id)+'</span>'+(p.current?.car?'<span class="driver-car-label">'+esc(carFor(p.current.car)?.name??p.current.car)+'</span>':"")+'</div><span class="driver-arrow">↗</span></div><div class="driver-card-status">'+directoryBadges(p)+'</div><div class="driver-card-stats"><div><b>'+p.stats.starts+'</b><span>Starts</span></div><div><b>'+p.stats.wins+'</b><span>Wins</span></div><div><b>'+p.stats.podiums+'</b><span>Podiums</span></div></div></a>').join(""):empty("No matching drivers.");
 }
 function renderProfile(id){
  const p=activeDirectory().find(x=>x.id===id);
