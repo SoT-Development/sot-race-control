@@ -45,7 +45,9 @@
       "round": 5,
       "track": "Docks",
       "laps": 5,
-      "start": "2026-12-30T06:00:00Z"
+      "start": "2026-12-30T06:00:00Z",
+      "raceId": "22199803",
+      "raceTitle": "SoT WS Race 5"
     },
     {
       "round": 6,
