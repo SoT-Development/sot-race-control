@@ -53,7 +53,9 @@
       "round": 6,
       "track": "Commerce",
       "laps": 18,
-      "start": "2026-12-31T06:00:00Z"
+      "start": "2026-12-31T06:00:00Z",
+      "raceId": "22214708",
+      "raceTitle": "SoT WS Race 6"
     },
     {
       "round": 7,
