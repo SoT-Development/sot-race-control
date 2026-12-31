@@ -1725,6 +1725,295 @@
           "carItemId": 496
         }
       ]
+    },
+    {
+      "id": "22214708",
+      "round": 6,
+      "status": "complete",
+      "title": "SoT WS Race 6",
+      "laps": 18,
+      "results": [
+        {
+          "id": "1556020",
+          "name": "fullonninja17",
+          "pos": 1,
+          "time": 1885.31,
+          "lap": 99.017,
+          "dnf": false,
+          "car": "Vita Bravo",
+          "carItemId": 496
+        },
+        {
+          "id": "4018080",
+          "name": "Veergun",
+          "pos": 2,
+          "time": 1895.232,
+          "lap": 98.289,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4244737",
+          "name": "talia",
+          "pos": 3,
+          "time": 1899.719,
+          "lap": 100.803,
+          "dnf": false,
+          "car": "Zaibatsu Macro",
+          "carItemId": 497
+        },
+        {
+          "id": "4134308",
+          "name": "AstrorumIrae",
+          "pos": 4,
+          "time": 1910.493,
+          "lap": 96.509,
+          "dnf": false,
+          "car": "Stålhög 860",
+          "carItemId": 501
+        },
+        {
+          "id": "2252573",
+          "name": "Slacker797",
+          "pos": 5,
+          "time": 1910.877,
+          "lap": 100.626,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3504237",
+          "name": "JesusSmiff",
+          "pos": 6,
+          "time": 1911.976,
+          "lap": 100.537,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3666805",
+          "name": "Violation",
+          "pos": 7,
+          "time": 1913.08,
+          "lap": 98.257,
+          "dnf": false,
+          "car": "Stålhög 860",
+          "carItemId": 501
+        },
+        {
+          "id": "4459029",
+          "name": "DEATHSTALKER902",
+          "pos": 8,
+          "time": 1913.87,
+          "lap": 98.248,
+          "dnf": false,
+          "car": "Bedford Racer",
+          "carItemId": 500
+        },
+        {
+          "id": "4315564",
+          "name": "icarus_exe",
+          "pos": 9,
+          "time": 1914.354,
+          "lap": 99.121,
+          "dnf": false,
+          "car": "Bedford Racer",
+          "carItemId": 500
+        },
+        {
+          "id": "3121191",
+          "name": "retrac33",
+          "pos": 10,
+          "time": 1917.05,
+          "lap": 99.807,
+          "dnf": false,
+          "car": "Vita Bravo",
+          "carItemId": 496
+        },
+        {
+          "id": "2808532",
+          "name": "anal_doom",
+          "pos": 11,
+          "time": 1917.401,
+          "lap": 99.629,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4083835",
+          "name": "Falaki",
+          "pos": 12,
+          "time": 1919.087,
+          "lap": 99.563,
+          "dnf": false,
+          "car": "Limoen Saxon",
+          "carItemId": 494
+        },
+        {
+          "id": "4138733",
+          "name": "Sundew",
+          "pos": 13,
+          "time": 1919.35,
+          "lap": 98.611,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4426174",
+          "name": "Mazarinen",
+          "pos": 14,
+          "time": 1919.593,
+          "lap": 99.957,
+          "dnf": false,
+          "car": "Vita Bravo",
+          "carItemId": 496
+        },
+        {
+          "id": "1436718",
+          "name": "Shroud",
+          "pos": 15,
+          "time": 1921.168,
+          "lap": 100.797,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3616034",
+          "name": "Jannick0211",
+          "pos": 16,
+          "time": 1921.674,
+          "lap": 100.409,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4312708",
+          "name": "Capmmm",
+          "pos": 17,
+          "time": 1922.2,
+          "lap": 100.418,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3275819",
+          "name": "DinDjarin",
+          "pos": 18,
+          "time": 1924.392,
+          "lap": 99.128,
+          "dnf": false,
+          "car": "Papani Colé",
+          "carItemId": 499
+        },
+        {
+          "id": "3836878",
+          "name": "bburton",
+          "pos": 19,
+          "time": 1925.319,
+          "lap": 99.081,
+          "dnf": false,
+          "car": "Vita Bravo",
+          "carItemId": 496
+        },
+        {
+          "id": "4383377",
+          "name": "schaktacula",
+          "pos": 20,
+          "time": 1929.882,
+          "lap": 100.39,
+          "dnf": false,
+          "car": "Papani Colé",
+          "carItemId": 499
+        },
+        {
+          "id": "4350060",
+          "name": "JamGrenade",
+          "pos": 21,
+          "time": 1933.46,
+          "lap": 99.95,
+          "dnf": false,
+          "car": "Trident",
+          "carItemId": 94
+        },
+        {
+          "id": "3189274",
+          "name": "Wraxos",
+          "pos": 22,
+          "time": 1936.153,
+          "lap": 99.754,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3810048",
+          "name": "Ward20",
+          "pos": 23,
+          "time": 1936.24,
+          "lap": 103.3,
+          "dnf": false,
+          "car": "Çagoutte 10-6",
+          "carItemId": 498
+        },
+        {
+          "id": "4404436",
+          "name": "BunlengthFrank",
+          "pos": 24,
+          "time": 1937.247,
+          "lap": 99.422,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4061966",
+          "name": "Kirie_Rose",
+          "pos": 25,
+          "time": 1937.499,
+          "lap": 99.556,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "4310370",
+          "name": "s7ar73r",
+          "pos": 26,
+          "time": 1949.299,
+          "lap": 99.794,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3641756",
+          "name": "Dandanielo",
+          "pos": 27,
+          "time": 1956.158,
+          "lap": 102.429,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        },
+        {
+          "id": "3634466",
+          "name": "Fluux",
+          "pos": 28,
+          "time": 1958.567,
+          "lap": 100.168,
+          "dnf": false,
+          "car": "Edomondo Localé",
+          "carItemId": 90
+        }
+      ]
     }
   ],
   "prizes": [
